@@ -250,30 +250,44 @@ function toNextSticker(stickers, have, pts) {
    Wie ein Panini-Album (Wunsch 2026-10-26): alle PER_PACK Päckchen-Punkte gibt es eine Pochette (Päckchen) mit PACK_SIZE
    Stickern. Päckchen-Punkte = jede richtige Antwort (beim 1. Versuch, in jeder Übung der Unité, Memory: jedes Paar) 1 Punkt
    plus die Lernpunkte (höchster Stand) – so zählt auch freiwilliges Üben, etwa ein Päckchen pro Runde mit Léo.
-   Jeder Platz im Päckchen ist mit RARITY gold (super selten) oder glitzer (selten), sonst normal; dann ein zufälliger
-   Sticker dieser Art – auch einer, den man schon hat (Doppelte). Im selben Päckchen kommt keiner zweimal.
+   Seit 2026-11-15 wie ein echtes Panini-Päckchen (Wunsch des Benutzers: «Selten ist selten, selten bleibt selten»):
+   4 normale Sticker und ein Glanzplatz. Auf dem Glanzplatz liegt mit RARITY ein Gold (super selten, etwa jedes 40.
+   Päckchen) oder ein Glitzer (selten, etwa jedes 4. Päckchen), sonst auch ein normaler. Also nie zwei seltene in einem
+   Päckchen, und es hängt von nichts ab (nicht davon, wie viel man spielt, was man schon hat oder was zuletzt kam).
+   Der Glanzplatz ist nicht immer der letzte (die Reihenfolge wird gemischt). Je Art ein zufälliger Sticker – auch einer,
+   den man schon hat (Doppelte). Im selben Päckchen kommt keiner zweimal.
+   Seit 2026-11-15 abends gibt es dazu ★★★ Diamant (ultra selten, etwa jedes 150. Päckchen; Wunsch des Benutzers: «4 Sticker,
+   die dann wirklich selten sind»): die 4 «grossen Momente». Hat eine Seite keine Diamant-Sticker (Englisch-Heft), liegt
+   auf dem Glanzplatz dann eben ein normaler.
+   Bis 2026-11-14 war jeder Platz einzeln zu 5 % Gold und 20 % Glitzer: im Schnitt 1 Glitzer je Päckchen, Gold in jedem
+   5., oft zwei seltene zusammen – und jeder einzelne Gold-Sticker kam sogar häufiger als ein einzelner normaler.
    Doppelte tauscht man bei Léo gegen einen fehlenden Sticker nach Wahl (TRADE = Preis je nach Seltenheit).
    Sind alle Wörter der Unité sicher, gibt es die Pochette spéciale – seit 2026-11-07 ein gewöhnliches Päckchen (PACK_SIZE
    zufällige), nicht mehr alle fehlenden: die Seite füllt sich nie von selbst, Fehlendes ertauscht man (Wunsch des Benutzers).
    Simulation (test.mjs, Docs/App.md): 144 Sticker (seit 2026-10-31 mit England), ein Kind mit 80 % Treffern – die Seite ist meist voll, bevor alle
    Wörter sicher sind. */
 const PER_PACK = 10, PACK_SIZE = 5;                  // bis 2026-10-30: 12 (mit England und Captains 144 Sticker, 28 Glitzer)
-const RARITY = { gold: 0.05, glitzer: 0.20 };            // Rest (75 %) normal
-const TRADE = { normal: 4, glitzer: 6, gold: 10 };
+const RARITY = { diamant: 1 / 150, gold: 1 / 40, glitzer: 1 / 4 };   // je PÄCKCHEN (Glanzplatz), vom seltensten an; bis 2026-11-14 je Platz 0.05/0.20
+const TRADE = { normal: 3, glitzer: 5, gold: 8, diamant: 12 };      // bis 2026-11-14: 4/6/10 (als die seltenen noch oft aus Päckchen kamen)
 const packsFromPoints = pts => Math.floor(pts / PER_PACK);
 /* Wie viele Päckchen-Punkte noch bis zum nächsten Päckchen? earned = schon verdiente Päckchen aus Punkten */
 const toNextPack = (pts, earned) => Math.max(1, (earned + 1) * PER_PACK - pts);
-const rarity = r => (r < RARITY.gold ? 'gold' : r < RARITY.gold + RARITY.glitzer ? 'glitzer' : 'normal');
-/* Ein Päckchen ziehen: cards = die Sticker der Seite; Ergebnis = IDs */
+/* Ein Päckchen ziehen: cards = die Sticker der Seite; Ergebnis = IDs (gemischt). Höchstens ein seltener (der Glanzplatz). */
+function glanzArt(r) {
+  let sum = 0;
+  for (const art of Object.keys(RARITY)) { sum += RARITY[art]; if (r < sum) return art; }
+  return 'normal';
+}
 function drawPack(cards, rnd = Math.random, size = PACK_SIZE) {
-  const out = [];
-  while (out.length < Math.min(size, cards.length)) {
-    const art = rarity(rnd());
-    let pool = cards.filter(c => c.art === art && !out.includes(c.id));
-    if (!pool.length) pool = cards.filter(c => !out.includes(c.id));
+  const glanz = glanzArt(rnd()), out = [], n = Math.min(size, cards.length);
+  for (let i = 0; i < n; i++) {
+    const art = i === 0 ? glanz : 'normal', free = c => !out.includes(c.id);
+    let pool = cards.filter(c => c.art === art && free(c));
+    if (!pool.length) pool = cards.filter(c => c.art === 'normal' && free(c));
+    if (!pool.length) pool = cards.filter(free);
     out.push(pool[Math.floor(rnd() * pool.length)].id);
   }
-  return out;
+  return shuffle(out, rnd);
 }
 /* Einkleben: P = { have: [IDs im Album], dup: {ID: Anzahl Doppelte} } wird verändert. Ergebnis [{ id, neu }] */
 function stick(P, ids) {

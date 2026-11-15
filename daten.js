@@ -1886,6 +1886,54 @@ window.DATEN = {
    "format": ""
   },
   {
+   "id": "wm_retourne",
+   "unit": 2,
+   "team": "",
+   "art": "diamant",
+   "titel": "Le retourné acrobatique",
+   "de": "Der Fallrückzieher",
+   "kurz": "Le retourné",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "wm_parade",
+   "unit": 2,
+   "team": "",
+   "art": "diamant",
+   "titel": "La parade du siècle",
+   "de": "Die Parade des Jahrhunderts",
+   "kurz": "La parade",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "wm_coup_franc",
+   "unit": 2,
+   "team": "",
+   "art": "diamant",
+   "titel": "Le coup franc magique",
+   "de": "Der Zauber-Freistoss",
+   "kurz": "Coup franc",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "wm_fete",
+   "unit": 2,
+   "team": "",
+   "art": "diamant",
+   "titel": "La fête des champions",
+   "de": "Die Feier der Weltmeister",
+   "kurz": "La fête",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
    "id": "wm_stade",
    "unit": 2,
    "team": "",

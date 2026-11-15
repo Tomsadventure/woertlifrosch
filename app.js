@@ -335,6 +335,15 @@ const Sound = (() => {
       [84, 88, 91, 96].forEach(m => bell(note(m), t + 0.4, 0.45));
       [100, 103, 108].forEach((m, i) => bell(note(m), t + 0.7 + i * 0.08, 0.4));
     },
+    /* Diamant-Sticker (seit 2026-11-15): Trommelwirbel-Auftakt, längere Fanfare, dann ein funkelnder Glockenregen */
+    diamant() {
+      if (!on()) return;
+      const t = ctx.currentTime + 0.02;
+      [55, 55, 55, 55, 55, 55].forEach((m, i) => marimba(note(m), t + i * 0.05, 0.35));
+      [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => { marimba(note(m), t + 0.32 + i * 0.08, 0.9); osc('triangle', note(m), t + 0.32 + i * 0.08, 0.3, 0.05, sfxBus); });
+      [84, 88, 91, 96].forEach(m => bell(note(m), t + 0.95, 0.5));
+      [103, 100, 108, 105, 110, 107, 112].forEach((m, i) => bell(note(m), t + 1.25 + i * 0.07, 0.32));
+    },
   };
   /* Geräusch aus audio/ (Sammelbuch: Blättern, Kleben): sofort, neben der Stimme, ohne ihre Warteschlange anzufassen */
   async function fx(n) {
@@ -513,12 +522,12 @@ function nextStkHTML(cls = '', n = S.unit) {
 const stickerImg = (id, cls = '') => `<span class="stk-wrap ${STICKER[id].art === 'glitzer' ? 'glitzer' : ''} ${cls}" style="--m:url(${img(id)})"><img class="stk" src="${img(id)}" alt="${esc(STICKER[id].de)}"></span>`;
 const newStickersHTML = ids => `<div class="new-stk">${ids.slice(0, 4).map((id, i) => `<button class="new-stk-i ${STICKER[id].art === 'glitzer' ? 'glitzer' : ''}" data-act="sticker" data-id="${id}" style="--i:${i}">
   ${stickerImg(id)}<span class="stk-t" lang="${F.lang}">${esc(STICKER[id].titel)}</span></button>`).join('')}</div>`;
-/* Panini-Karte: Bild mit Band (Flagge, Kürzel, Aufschrift, Nummer); glitzer/gold mit Folien-Effekt (style.css) */
-const teamColors = s => { const t = TEAM[s.team]; return t ? `--t1:${t.farben[0]};--t2:${t.farben[1] || t.farben[0]}` : '--t1:#2D781B;--t2:#FFC83A'; };
+/* Panini-Karte: Bild mit Band (Flagge, Kürzel, Aufschrift, Nummer); glitzer/gold/diamant mit Folien-Effekt (style.css) */
+const teamColors = s => { const t = TEAM[s.team]; return t ? `--t1:${t.farben[0]};--t2:${t.farben[1] || t.farben[0]}` : s.art === 'diamant' ? DIAMANT_FARBEN : '--t1:#2D781B;--t2:#FFC83A'; };
 const cardHTML = (id, cls = '') => {
   const s = STICKER[id];
   return `<span class="pcard ${s.art} ${s.format} ${cls}" style="${teamColors(s)}"><img src="${img(id)}" alt="${esc(s.de)}" loading="lazy">
-    ${['Capitaine', 'Captain'].includes(s.rolle) ? '<svg class="pc-capt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD23A" stroke="#fff" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-size="14" font-weight="900" fill="#1F2A44">C</text></svg>' : ''}<span class="pc-band">${s.team ? flagHTML(s.team) : '<b class="pc-wm">★</b>'}<span lang="${F.lang}">${esc(s.kurz)}</span><i>${NUM[id]}</i></span></span>`;
+    ${['Capitaine', 'Captain'].includes(s.rolle) ? '<svg class="pc-capt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD23A" stroke="#fff" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-size="14" font-weight="900" fill="#1F2A44">C</text></svg>' : ''}<span class="pc-band">${s.team ? flagHTML(s.team) : `<b class="pc-wm">${s.art === 'diamant' ? '◆' : '★'}</b>`}<span lang="${F.lang}">${esc(s.kurz)}</span><i>${NUM[id]}</i></span></span>`;
 };
 /* Ein Päckchen als Bild (CSS): klein auf dem Ergebnis-Bildschirm, gross zum Aufreissen */
 const pochetteHTML = (kind = 'normal', cls = '') => `<span class="pochette ${kind === 'special' ? 'special' : ''} ${F.code} ${cls}"><span class="poch-top"></span>
@@ -587,7 +596,8 @@ function flipCard(i) {
   const g = PK.got[i], s = STICKER[g.id], el = packRoot.querySelector(`.pk-card[data-i="${i}"]`);
   if (el) el.classList.add('flipped');
   const lines = [];
-  if (s.art === 'gold') { sfx.gold(); if (!reduced()) confetti(60); if (g.neu && voiceOn()) lines.push(FP('or'), { pause: 150 }); }
+  if (s.art === 'diamant') { sfx.diamant(); if (!reduced()) { confetti(120); if (el) burst(el, 24); } if (g.neu && voiceOn()) lines.push(FP('diamant'), { pause: 150 }); }
+  else if (s.art === 'gold') { sfx.gold(); if (!reduced()) confetti(60); if (g.neu && voiceOn()) lines.push(FP('or'), { pause: 150 }); }
   else if (s.art === 'glitzer') { sfx.sparkle(); if (el && !reduced()) burst(el, 14); if (g.neu && voiceOn()) lines.push(FP('rare'), { pause: 150 }); }
   else sfx.flip();
   Sound.say(lines.concat([g.id]));
@@ -609,7 +619,7 @@ function renderPack() {
         const s = STICKER[g.id], open = PK.shown.has(i);
         return `<button class="pk-card ${s.art} ${s.format} ${open ? 'flipped' : ''}" data-act="pack-flip" data-i="${i}" style="--i:${i}" aria-label="${open ? esc(s.titel) : 'Sticker umdrehen'}">
           <span class="pk-in"><span class="pk-back"><img src="icons/icon-192.png" alt=""></span>
-          <span class="pk-front">${cardHTML(g.id)}<span class="pk-tags">${g.neu ? '<em class="t-neu">Neu</em>' : '<em class="t-dup">Doppelt</em>'}${s.art === 'gold' ? '<em class="t-gold">★★ Gold</em>' : s.art === 'glitzer' ? '<em class="t-glitzer">★ Glitzer</em>' : ''}</span></span></span>
+          <span class="pk-front">${cardHTML(g.id)}<span class="pk-tags">${g.neu ? '<em class="t-neu">Neu</em>' : '<em class="t-dup">Doppelt</em>'}${RAR_TAG[s.art] ? `<em class="t-${s.art}">${RAR_TAG[s.art]}</em>` : ''}</span></span></span>
           <span class="pk-name" lang="${F.lang}">${esc(s.rolle ? s.titel.split(',')[0] : s.titel)}</span></button>`;   // Spieler: nur der Name (Léo sagt den ganzen Titel)
       }).join('')}</div>`;
   packRoot.innerHTML = `<div class="pack-bg"></div><div class="pack-box" role="dialog" aria-modal="true" aria-label="Päckchen">
@@ -639,11 +649,13 @@ function tradeHTML(n, gotId) {
   const cards = unitStickers(n), ids = cards.map(s => s.id), dups = pageDups(n);
   const missing = cards.filter(s => !S.stickers.includes(s.id));
   const dupList = Object.entries(S.dup).filter(([id, k]) => ids.includes(id) && k > 0).sort((a, b) => NUM[a[0]] - NUM[b[0]]);
-  const RAR = { normal: '', glitzer: '★ ', gold: '★★ ' };
+  const RAR = { normal: '', glitzer: '★ ', gold: '★★ ', diamant: '★★★ ' };
+  const preise = ['normal', 'glitzer', 'gold', 'diamant'].filter(a => a === 'normal' || cards.some(s => s.art === a))
+    .map(a => `${a === 'normal' ? 'normal' : RAR_TAG[a]} ${L.TRADE[a]}`).join(', ');
   return `<div class="sheet-head"><h2>Tauschen bei ${F.name}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schliessen">${ICON.close}</button></div>
   <div class="sheet-body tausch">
     ${gotId ? `<div class="tausch-got">${cardHTML(gotId, 'big')}<p><b>${F.code === 'en' ? 'Eingetauscht! Er liegt jetzt im Stapel zum Einkleben.' : 'Eingetauscht und eingeklebt!'}</b></p></div>` : ''}
-    <p class="tausch-info">Du hast <b>${dups} ${dups === 1 ? 'Doppelten' : 'Doppelte'}</b>. ${missing.length ? `Wähle einen Sticker, der dir fehlt. Preis: normal ${L.TRADE.normal}, ★ Glitzer ${L.TRADE.glitzer}, ★★ Gold ${L.TRADE.gold} Doppelte.` : 'Dir fehlt kein Sticker mehr!'}</p>
+    <p class="tausch-info">Du hast <b>${dups} ${dups === 1 ? 'Doppelten' : 'Doppelte'}</b>. ${missing.length ? `Wähle einen Sticker, der dir fehlt. Preis: ${preise} Doppelte.` : 'Dir fehlt kein Sticker mehr!'}</p>
     ${missing.length ? `<div class="tausch-grid">${missing.map(s => {
       const cost = L.tradeCost(s), ok = dups >= cost;
       return `<button class="tausch-i ${s.art} ${ok ? '' : 'zu-teuer'}" data-act="trade" data-id="${s.id}" style="${teamColors(s)}">
@@ -1292,7 +1304,10 @@ function leoPageHTML(n) {
     <section class="album-grid">${glitzer.map(slot).join('')}</section>`;
 }
 /* Panini-Seite: wie ein echtes Album – je Mannschaft ein Feld in ihren Farben, leere Plätze mit Nummer und Aufschrift */
-const RAR_LABEL = { normal: '', glitzer: '★', gold: '★★' };
+const RAR_LABEL = { normal: '', glitzer: '★', gold: '★★', diamant: '★★★' };
+const RAR_TAG = { glitzer: '★ Glitzer', gold: '★★ Gold', diamant: '★★★ Diamant' };
+const RAR_TEXT = { glitzer: '★ Glitzer: selten', gold: '★★ Gold: super selten', diamant: '★★★ Diamant: ultra selten' };
+const DIAMANT_FARBEN = '--t1:#2B3F9E;--t2:#8FDCFF';                 // Band der Diamant-Karten (seit 2026-11-15; ihr Feld kommt zuoberst, Nr. 1–4)
 function paniniPageHTML(n) {
   const have = new Set(S.stickers), neu = new Set(S.neu), page = unitStickers(n), got = page.filter(s => have.has(s.id)).length;
   const dups = pageDups(n), cheapest = Math.min(...page.filter(s => !have.has(s.id)).map(L.tradeCost));
@@ -1302,14 +1317,16 @@ function paniniPageHTML(n) {
   const block = (title, sub, list, style, flag) => `<section class="pteam" style="${style}">
     <header class="pband">${flag}<b lang="${F.lang}">${title}</b><span>${sub}</span><i>${list.filter(s => have.has(s.id)).length}/${list.length}</i></header>
     <div class="pgrid">${list.map(slot).join('')}</div></section>`;
-  const spezial = page.filter(s => !s.team);
+  const spezial = page.filter(s => !s.team && s.art !== 'diamant'), diamant = page.filter(s => s.art === 'diamant');
+  const arten = ['glitzer', 'gold', 'diamant'].filter(a => page.some(s => s.art === a));
   return `<section class="ptop">
       <img class="ptop-leo" src="${img(got === page.length ? FP('jubel') : FP('fussball'))}" alt="Léo">
       <div class="ptop-t"><h2 lang="${F.lang}">La Coupe du monde des grenouilles</h2><p class="ptop-sub">Die Frosch-WM · ${UNIT[n].titel} · ${got} von ${page.length} Stickern</p>
       <p class="album-intro">In ${UNIT[n].titel} gibt jede richtige Antwort einen Punkt – in allen Übungen –, und jeder Lernfortschritt auch. Alle ${L.PER_PACK} Punkte gibt es ein Päckchen mit ${L.PACK_SIZE} Stickern – manche sind selten! Doppelte kannst du bei Léo gegen fehlende tauschen. Sind alle Wörter sicher, ist die Seite voll.</p>
       ${nextStkHTML('static', n)}
       <div class="ptop-row"><button class="btn ${dups >= cheapest ? 'primary' : ''}" data-act="trade-open" data-unit="${n}" ${got === page.length && !dups ? 'disabled' : ''}>${ICON.swap}<span>Tauschen · ${dups} ${dups === 1 ? 'Doppelter' : 'Doppelte'}</span></button>
-        <span class="plegend"><span class="lg normal">Normal</span><span class="lg glitzer">★ Glitzer: selten</span><span class="lg gold">★★ Gold: super selten</span></span></div></div></section>
+        <span class="plegend"><span class="lg normal">Normal</span>${arten.map(a => `<span class="lg ${a}">${RAR_TEXT[a]}</span>`).join('')}</span></div></div></section>
+    ${diamant.length ? block('Moments de légende', 'Grosse Momente · ultra selten', diamant, DIAMANT_FARBEN, '<b class="pc-wm">◆</b>') : ''}
     ${block('Spécial', 'Stadion, Ball, Pokal …', spezial, '--t1:#2D781B;--t2:#FFC83A', '<b class="pc-wm">★</b>')}
     ${D.teams.map(t => block(t.land, t.de, page.filter(s => s.team === t.id), `--t1:${t.farben[0]};--t2:${t.farben[1] || t.farben[0]}`, flagHTML(t.id))).join('')}`;
 }
@@ -1320,7 +1337,7 @@ function stickerSheetHTML(id) {
     return `<div class="sheet-head"><h2 lang="${F.lang}">${esc(s.titel)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schliessen">${ICON.close}</button></div>
     <div class="sheet-body center stk-sheet">${cardHTML(id, 'big')}
       <button class="snd-btn" data-act="say-sticker" data-id="${id}" aria-label="Anhören">${ICON.speaker}</button>
-      <p class="de">${esc(s.de)}</p><p class="set-note">Nr. ${NUM[id]}${s.art === 'gold' ? ' · ★★ Gold: super selten' : s.art === 'glitzer' ? ' · ★ Glitzer: selten' : ''}${k ? ` · ${k}× doppelt` : ''}</p></div>`;
+      <p class="de">${esc(s.de)}</p><p class="set-note">Nr. ${NUM[id]}${RAR_TEXT[s.art] ? ` · ${RAR_TEXT[s.art]}` : ''}${k ? ` · ${k}× doppelt` : ''}</p></div>`;
   }
   return `<div class="sheet-head"><h2 lang="${F.lang}">${esc(s.titel)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schliessen">${ICON.close}</button></div>
   <div class="sheet-body center stk-sheet">${stickerImg(id, 'big')}
