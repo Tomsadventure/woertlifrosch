@@ -1,5 +1,5 @@
 /* Offline: hält alle Dateien eines App-Stands auf dem Gerät. VERSION und FILES setzt Scripts/bauen.py ein. */
-const VERSION = '2026-11-15-5442aed';
+const VERSION = '2026-11-16-ed54a19';
 const FILES = [
   './',
   'app.js',
@@ -919,6 +919,7 @@ const FILES = [
   'img/seite_herbst.webp',
   'img/seite_insel.webp',
   'img/seite_meer.webp',
+  'img/seite_mond.webp',
   'img/seite_nacht.webp',
   'img/seite_regen.webp',
   'img/seite_see.webp',
