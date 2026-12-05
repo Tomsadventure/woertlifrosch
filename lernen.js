@@ -268,7 +268,12 @@ function toNextSticker(stickers, have, pts) {
    Wörter sicher sind. */
 const PER_PACK = 10, PACK_SIZE = 5;                  // bis 2026-10-30: 12 (mit England und Captains 144 Sticker, 28 Glitzer)
 const RARITY = { diamant: 1 / 150, gold: 1 / 40, glitzer: 1 / 4 };   // je PÄCKCHEN (Glanzplatz), vom seltensten an; bis 2026-11-14 je Platz 0.05/0.20
-const TRADE = { normal: 3, glitzer: 5, gold: 8, diamant: 12 };      // bis 2026-11-14: 4/6/10 (als die seltenen noch oft aus Päckchen kamen)
+const TRADE = { normal: 3, glitzer: 5, gold: 8, diamant: 12,       // bis 2026-11-14: 4/6/10 (als die seltenen noch oft aus Päckchen kamen)
+  selten: 5, legendaer: 8, mystisch: 12 };                          // Unité 3 «Les Cactus Rigolos» (2026-12-05): gleiche Stufen, eigene Namen
+/* Die Kaktus-Karten (Unité 3) heissen selten / legendär / mystisch statt Glitzer / Gold / Diamant – gleiche Stufe, gleiche
+   Wahrscheinlichkeit auf dem Glanzplatz (Simulation in test.mjs: die Seite füllt sich ähnlich bald wie die der Frosch-WM). */
+const STUFE = { glitzer: 'glitzer', gold: 'gold', diamant: 'diamant', selten: 'glitzer', legendaer: 'gold', mystisch: 'diamant' };
+const stufe = card => STUFE[card.art] || 'normal';
 const packsFromPoints = pts => Math.floor(pts / PER_PACK);
 /* Wie viele Päckchen-Punkte noch bis zum nächsten Päckchen? earned = schon verdiente Päckchen aus Punkten */
 const toNextPack = (pts, earned) => Math.max(1, (earned + 1) * PER_PACK - pts);
@@ -282,7 +287,7 @@ function drawPack(cards, rnd = Math.random, size = PACK_SIZE) {
   const glanz = glanzArt(rnd()), out = [], n = Math.min(size, cards.length);
   for (let i = 0; i < n; i++) {
     const art = i === 0 ? glanz : 'normal', free = c => !out.includes(c.id);
-    let pool = cards.filter(c => c.art === art && free(c));
+    let pool = cards.filter(c => stufe(c) === art && free(c));
     if (!pool.length) pool = cards.filter(c => c.art === 'normal' && free(c));
     if (!pool.length) pool = cards.filter(free);
     out.push(pool[Math.floor(rnd() * pool.length)].id);
@@ -314,7 +319,7 @@ function trade(P, card, ids) {
 
 const api = { MAX, PER_STICKER, blank, record, norm, bare, isRight, onlyAccents, closest, diff, letterPuzzle, wordPuzzle,
   wordTokens, puzzleKind, choices, buildSession, buildDrill, buildTest, memoryDeck, shuffle, spellKind, points,
-  stickersEarned, toNextSticker, PER_PACK, PACK_SIZE, RARITY, TRADE, packsFromPoints, toNextPack, drawPack,
+  stickersEarned, toNextSticker, PER_PACK, PACK_SIZE, RARITY, TRADE, STUFE, stufe, packsFromPoints, toNextPack, drawPack,
   stick, dupCount, tradeCost, trade };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else root.Lernen = api;

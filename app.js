@@ -70,7 +70,7 @@ const SZENEN = [['teich', 'Am Seerosenteich'], ['meer', 'Am Meer'], ['berge', 'I
   ['weihnachten', 'An Weihnachten'], ['herbst', 'Im Herbst'], ['wanderweg', 'Auf dem Wanderweg'],
   ['garten', 'Im Garten'], ['mond', 'Auf dem Mond']];
 const BUCH_SEITEN = 3 + 2 * SZENEN.length;
-const buchSticker = id => !!STICKER[id] && !!UNIT[STICKER[id].unit] && UNIT[STICKER[id].unit].album !== 'panini';
+const buchSticker = id => !!STICKER[id] && !!UNIT[STICKER[id].unit] && UNIT[STICKER[id].unit].album === 'leo';   // ohne Panini- und Kaktus-Karten
 
 /* ================================================================ Speicher */
 const DEFAULTS = { name: '', length: 10, hilfe: 'auto', testLength: 0, voice: true, autoplay: true, sounds: true };
@@ -123,6 +123,7 @@ const selName = () => (S.teil === 'beide' ? (F.code === 'fr' ? 'Vocabulaire + pl
 const name = () => (S.settings.name || '').trim();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const show = t => esc(t).replace(/\.\.\./g, '…');   // »...« im Schulbuch = Lücke (»entre ... et«)
+const frKl = w => (w.fr.length > 28 ? 'fr lang' : 'fr');          // lange Sätze (Unité 3: «frapper la main gauche …») etwas kleiner
 const frHTML = (w, hint = true) => `${show(w.fr)}${hint && w.hinweis ? ` <small class="hint">${esc(w.hinweis)}</small>` : ''}`;
 
 /* ================================================================== Icons */
@@ -142,6 +143,7 @@ const ICON = {
   share: I('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'),
   install: I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),
   cards: I('<rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>'),
+  koerper: I('<circle cx="12" cy="4.6" r="2.4"/><path d="M4 9.5h16M12 9.5v6M12 15.5l-4 6M12 15.5l4 6"/>'),
   ear: I('<path d="M6 9a6 6 0 1 1 12 0c0 3-2 4.2-3 5.5S14 17 14 18.5a3 3 0 0 1-6 .3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 5 0c0 1.6-1.6 2-1.6 3.5"/>'),
   choose: I('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M14.5 17l2 2 3.5-4"/>'),
   pencil: I('<path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/>'),
@@ -353,7 +355,9 @@ const Sound = (() => {
     const s = ctx.createBufferSource();
     s.buffer = b; s.connect(fxBus); s.start();
   }
-  return { say, stop, preload, sfx, ready, busy, fx };
+  /* Für das Kaktus-Album (kaktus.js): eigener Klangerzeuger im Bus der Geräusche; null, wenn die Klänge aus sind */
+  const bus = () => (S.settings.sounds && ready() ? { ctx, out: fxBus } : null);
+  return { say, stop, preload, sfx, ready, busy, fx, bus };
 })();
 const sfx = Sound.sfx;
 const voiceOn = () => S.settings.voice;
@@ -388,7 +392,7 @@ function nav(name, params = {}, push = true) {
   closeSheet(true);
   clearTimeout(timer);
   const from = view.name;
-  if (['task', 'memory'].includes(from) && !['task', 'result', 'memory'].includes(name)) { Q = null; Sound.stop(); }
+  if (['task', 'memory', 'montre'].includes(from) && !['task', 'result', 'memory', 'montre'].includes(name)) { Q = null; Sound.stop(); }
   if (from === 'buch') buchAufraeumen();
   view = Object.assign({ name }, params);
   if (push) { try { history.pushState({ name }, ''); } catch (e) { /* file:// */ } }
@@ -400,9 +404,10 @@ function nav(name, params = {}, push = true) {
 window.addEventListener('popstate', e => {
   const s = e.state || { name: 'home' };
   if (PK) { PK = null; packRoot.classList.remove('open'); packRoot.innerHTML = ''; }
+  if (KAK) KAK.packZu();
   clearTimeout(timer);
   const from = view.name;
-  if (['task', 'memory', 'result'].includes(from)) { Q = null; Sound.stop(); }
+  if (['task', 'memory', 'montre', 'result'].includes(from)) { Q = null; Sound.stop(); }
   if (from === 'buch') buchAufraeumen();
   view = ['album', 'karten', 'buch', 'start'].includes(s.name) ? { name: s.name } : { name: 'home' };
   closeSheet(true);
@@ -412,12 +417,22 @@ window.addEventListener('popstate', e => {
 function render() {
   document.body.dataset.view = view.name;
   document.body.dataset.sprache = view.name === 'start' ? '' : F.code;
-  const R = { start: startHTML, home: homeHTML, album: albumHTML, karten: kartenHTML, result: () => resultHTML(view.res), memory: memoryHTML };
+  const R = { start: startHTML, home: homeHTML, album: albumHTML, karten: kartenHTML, result: () => resultHTML(view.res), memory: memoryHTML, montre: montreHTML };
   if (view.name === 'task') { app.innerHTML = taskShellHTML(); showTask(); return; }
   if (view.name === 'buch') { app.innerHTML = buchHTML(); buchZeigen(); return; }
   if (view.name === 'album' && F.code === 'en') { app.innerHTML = heftHTML(); heftZeigen(); return; }   // Englisch: Panini-Heft
+  const kaAlbum = view.name === 'album' && isKaktus(albumPage());     // Unité 3: Les Cactus Rigolos (kaktus.js)
+  document.body.classList.toggle('ka-an', kaAlbum);
+  if (kaAlbum) {
+    const n = albumPage(), p = pk(n);
+    app.innerHTML = kak().albumHTML(n, albumTabsHTML(n)); kak().albumZeigen(true);
+    if (!p.albumGesehen) { p.albumGesehen = true; save(); leo(FP('kaktus_album')); }
+    return;
+  }
+  if (KAK && !KAK.packOffen()) KAK.kippen(false);
   app.innerHTML = R[view.name]();
   if (view.name === 'karten') afterKarte();
+  if (view.name === 'montre') montreZeigen();
   if (view.name === 'album') {                                       // »Neu« gilt, bis man die Seite gesehen hat
     const n = albumPage();
     if (S.neu.some(id => STICKER[id].unit === n)) { S.neu = S.neu.filter(id => STICKER[id].unit !== n); S.albumSeen = true; save(); }
@@ -431,7 +446,8 @@ const allPoints = () => L.points(D.woerter, S.w);
 const unitWords = n => D.woerter.filter(w => w.unit === n);
 const unitPoints = n => L.points(unitWords(n), S.w);
 const unitStickers = (n, art) => D.stickers.filter(s => s.unit === n && (!art || s.art === art));
-const isPanini = n => !!UNIT[n] && UNIT[n].album === 'panini';
+const isPanini = n => !!UNIT[n] && ['panini', 'kaktus'].includes(UNIT[n].album);      // Seite mit Päckchen (Frosch-WM, Cactus Rigolos)
+const isKaktus = n => !!UNIT[n] && UNIT[n].album === 'kaktus';                        // Unité 3: selbst einkleben (S.klebt), kaktus.js
 const allSafe = ws => ws.length > 0 && sicher(ws) === ws.length;
 let NUM = {};                                                       // Nummer im Album wie bei Panini (je Seite 1 …), setSprache
 /* Päckchen einer Unité: pts = aus Päckchen-Punkten verdiente Päckchen, ans = Punkte für richtige Antworten, lp = höchster
@@ -456,7 +472,7 @@ function nextPackKind(n) {
   const p = pk(n), normal = p.pts + p.bonus.length - (p.opened - (p.special === 2 ? 1 : 0));
   return normal > 0 ? 'normal' : p.special === 1 ? 'special' : null;
 }
-const pageFull = n => unitStickers(n).every(s => (F.code === 'en' ? S.klebt : S.stickers).includes(s.id));   // Englisch: im Heft eingeklebt
+const pageFull = n => unitStickers(n).every(s => (F.code === 'en' || isKaktus(n) ? S.klebt : S.stickers).includes(s.id));   // Englisch und Kaktus: eingeklebt
 const pageDups = n => L.dupCount(S.dup, unitStickers(n).map(s => s.id));
 const BONUS = ['runde1', 'test100', 'serie10', 'memory9'];
 /* Neu Verdientes eintragen. ctx: { unit, runde1, test100, serie10, memory9 } aus der eben beendeten Übung.
@@ -523,15 +539,20 @@ const stickerImg = (id, cls = '') => `<span class="stk-wrap ${STICKER[id].art ==
 const newStickersHTML = ids => `<div class="new-stk">${ids.slice(0, 4).map((id, i) => `<button class="new-stk-i ${STICKER[id].art === 'glitzer' ? 'glitzer' : ''}" data-act="sticker" data-id="${id}" style="--i:${i}">
   ${stickerImg(id)}<span class="stk-t" lang="${F.lang}">${esc(STICKER[id].titel)}</span></button>`).join('')}</div>`;
 /* Panini-Karte: Bild mit Band (Flagge, Kürzel, Aufschrift, Nummer); glitzer/gold/diamant mit Folien-Effekt (style.css) */
-const teamColors = s => { const t = TEAM[s.team]; return t ? `--t1:${t.farben[0]};--t2:${t.farben[1] || t.farben[0]}` : s.art === 'diamant' ? DIAMANT_FARBEN : '--t1:#2D781B;--t2:#FFC83A'; };
+const famVon = s => (isKaktus(s.unit) && (D.familien || []).find(f => f.id === s.team)) || null;
+const teamColors = s => { const f = famVon(s); if (f) return `--t1:${f.f1};--t2:${f.f2}`; const t = TEAM[s.team]; return t ? `--t1:${t.farben[0]};--t2:${t.farben[1] || t.farben[0]}` : s.art === 'diamant' ? DIAMANT_FARBEN : '--t1:#2D781B;--t2:#FFC83A'; };
 const cardHTML = (id, cls = '') => {
   const s = STICKER[id];
+  if (isKaktus(s.unit)) return kak().karteHTML(id, cls);
   return `<span class="pcard ${s.art} ${s.format} ${cls}" style="${teamColors(s)}"><img src="${img(id)}" alt="${esc(s.de)}" loading="lazy">
     ${['Capitaine', 'Captain'].includes(s.rolle) ? '<svg class="pc-capt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD23A" stroke="#fff" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-size="14" font-weight="900" fill="#1F2A44">C</text></svg>' : ''}<span class="pc-band">${s.team ? flagHTML(s.team) : `<b class="pc-wm">${s.art === 'diamant' ? '◆' : '★'}</b>`}<span lang="${F.lang}">${esc(s.kurz)}</span><i>${NUM[id]}</i></span></span>`;
 };
 /* Ein Päckchen als Bild (CSS): klein auf dem Ergebnis-Bildschirm, gross zum Aufreissen */
-const pochetteHTML = (kind = 'normal', cls = '') => `<span class="pochette ${kind === 'special' ? 'special' : ''} ${F.code} ${cls}"><span class="poch-top"></span>
-  <span class="poch-body"><img src="${img(F.pack.bild)}" alt=""><b lang="${F.lang}">${F.pack.titel}</b><small>${kind === 'special' ? F.pack.spezial : F.pack.normal(L.PACK_SIZE)}</small></span></span>`;
+const pochetteHTML = (kind = 'normal', cls = '', n = 0) => (isKaktus(n)
+  ? `<span class="pochette kaktus ${kind === 'special' ? 'special' : ''} ${cls}"><span class="poch-top"></span>
+  <span class="poch-body"><img src="${img('k3_pochette')}" alt=""><b lang="fr">Les Cactus<br>Rigolos</b><small>${kind === 'special' ? 'Pochette spéciale' : `Pochette · ${L.PACK_SIZE} stickers`}</small></span></span>`
+  : `<span class="pochette ${kind === 'special' ? 'special' : ''} ${F.code} ${cls}"><span class="poch-top"></span>
+  <span class="poch-body"><img src="${img(F.pack.bild)}" alt=""><b lang="${F.lang}">${F.pack.titel}</b><small>${kind === 'special' ? F.pack.spezial : F.pack.normal(L.PACK_SIZE)}</small></span></span>`);
 /* Ausserhalb einer Runde Verdientes (Lernkarten, Memory): kurz als Blatt zeigen */
 function stickerToast() {
   const r = checkStickers();
@@ -546,7 +567,7 @@ function rewardSheetHTML(r, head) {
     ${r.packs.length ? '' : `<div class="confirm-actions"><button class="btn primary" data-act="album">${ICON.sticker}<span>Zum Album</span></button></div>`}</div>`;
 }
 /* Neue Päckchen: Bild, wofür, Knopf zum Öffnen */
-const packsGotHTML = packs => `<div class="pack-row">${packs.slice(0, 4).map((k, i) => `<span class="pack-got" style="--i:${i}">${pochetteHTML(k, 'mini')}</span>`).join('')}</div>
+const packsGotHTML = packs => `<div class="pack-row">${packs.slice(0, 4).map((k, i) => `<span class="pack-got" style="--i:${i}">${pochetteHTML(k, 'mini', paniniUnit())}</span>`).join('')}</div>
   <p class="pack-why">${[...new Set(packs.map(packWhy))].map(esc).join(' · ')}</p>
   <button class="btn primary big" data-act="open-pack" data-unit="${paniniUnit()}">${ICON.pack}<span><b>Jetzt öffnen</b></span></button>`;
 const paniniUnit = () => (isPanini(S.unit) ? S.unit : (ACTIVE.find(u => isPanini(u.n)) || { n: S.unit }).n);
@@ -569,6 +590,7 @@ let PK = null;                       // { n, kind, got: [{id, neu}], shown: Set,
 function openPack(n) {
   if (!isPanini(n) || !nextPackKind(n)) return;
   closeSheet(true);
+  if (isKaktus(n)) { sfx.tap(); kak().packOeffnen(n); return; }     // Unité 3: eigenes Päckchen (kaktus.js)
   PK = { n, kind: nextPackKind(n), got: [], shown: new Set(), torn: false };
   renderPack();
   requestAnimationFrame(() => packRoot.classList.add('open'));
@@ -637,11 +659,33 @@ function closePack(then) {
   else if (['home', 'album', 'result'].includes(view.name)) render();
   checkComplete(n);
 }
+/* Les Cactus Rigolos (Unité 3, seit 2026-12-05): Päckchen und Album in kaktus.js; hier die Teile der App, die es braucht */
+let KAK = null;
+function kak() {
+  if (!KAK) KAK = window.KaktusModul({
+    L, esc, img, reduced, ICON, fp: FP, save, voiceOn, nextPackKind, packsPending, pageDups, checkComplete,
+    karte: id => STICKER[id], karten: n => unitStickers(n), familien: () => D.familien || [], nr: id => NUM[id], S: () => S,
+    audio: () => Sound.bus(), say: x => Sound.say(x), fx: n => Sound.fx(n), viewName: () => view.name,
+    ids: ids => { ids.forEach(id => { new Image().src = img(id); }); Sound.preload(ids); },
+    packEinlegen(n, ids, kind) {                                    // beim Aufreissen: jetzt gehören die Karten dem Kind
+      const p = pk(n), got = L.stick({ have: S.stickers, dup: S.dup }, ids);
+      got.filter(g => g.neu).forEach(g => S.neu.push(g.id));
+      p.opened++;
+      if (kind === 'special') p.special = 2;
+      save();
+      return got;
+    },
+    packZuNach() { if (['home', 'album', 'result'].includes(view.name)) render(); },
+    zumAlbum(n) { albumN = n; nav('album'); },
+    zeigeKarte(id) { openSheet('sticker', stickerSheetHTML(id)); Sound.say(id); },
+  });
+  return KAK;
+}
 /* Seite voll: einmal feiern */
 function checkComplete(n) {
   if (!isPanini(n) || !pageFull(n) || pk(n).complete) return;
   pk(n).complete = true; save();
-  setTimeout(() => { leo(FP('coupe_complete'), true); sfx.gold(); if (!reduced()) confetti(80); }, 500);
+  setTimeout(() => { leo(FP(isKaktus(n) ? 'kaktus_complet' : 'coupe_complete'), true); sfx.gold(); if (!reduced()) confetti(80); }, 500);
 }
 
 /* ------------------------------------------------------ Tauschen bei Léo */
@@ -649,17 +693,17 @@ function tradeHTML(n, gotId) {
   const cards = unitStickers(n), ids = cards.map(s => s.id), dups = pageDups(n);
   const missing = cards.filter(s => !S.stickers.includes(s.id));
   const dupList = Object.entries(S.dup).filter(([id, k]) => ids.includes(id) && k > 0).sort((a, b) => NUM[a[0]] - NUM[b[0]]);
-  const RAR = { normal: '', glitzer: '★ ', gold: '★★ ', diamant: '★★★ ' };
-  const preise = ['normal', 'glitzer', 'gold', 'diamant'].filter(a => a === 'normal' || cards.some(s => s.art === a))
+  const RAR = { normal: '', glitzer: '★ ', gold: '★★ ', diamant: '★★★ ', selten: '★ ', legendaer: '★★ ', mystisch: '★★★ ' };
+  const preise = ['normal', 'glitzer', 'gold', 'diamant', 'selten', 'legendaer', 'mystisch'].filter(a => a === 'normal' || cards.some(s => s.art === a))
     .map(a => `${a === 'normal' ? 'normal' : RAR_TAG[a]} ${L.TRADE[a]}`).join(', ');
   return `<div class="sheet-head"><h2>Tauschen bei ${F.name}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schliessen">${ICON.close}</button></div>
   <div class="sheet-body tausch">
-    ${gotId ? `<div class="tausch-got">${cardHTML(gotId, 'big')}<p><b>${F.code === 'en' ? 'Eingetauscht! Er liegt jetzt im Stapel zum Einkleben.' : 'Eingetauscht und eingeklebt!'}</b></p></div>` : ''}
+    ${gotId ? `<div class="tausch-got">${cardHTML(gotId, 'big')}<p><b>${F.code === 'en' ? 'Eingetauscht! Er liegt jetzt im Stapel zum Einkleben.' : isKaktus(n) ? 'Eingetauscht! Er liegt jetzt in der Ablage zum Einkleben.' : 'Eingetauscht und eingeklebt!'}</b></p></div>` : ''}
     <p class="tausch-info">Du hast <b>${dups} ${dups === 1 ? 'Doppelten' : 'Doppelte'}</b>. ${missing.length ? `Wähle einen Sticker, der dir fehlt. Preis: ${preise} Doppelte.` : 'Dir fehlt kein Sticker mehr!'}</p>
     ${missing.length ? `<div class="tausch-grid">${missing.map(s => {
       const cost = L.tradeCost(s), ok = dups >= cost;
       return `<button class="tausch-i ${s.art} ${ok ? '' : 'zu-teuer'}" data-act="trade" data-id="${s.id}" style="${teamColors(s)}">
-        <span class="ti-num">${NUM[s.id]}</span><span class="ti-team">${s.team ? flagHTML(s.team) : ''}${s.team || 'WM'}</span>
+        <span class="ti-num">${NUM[s.id]}</span><span class="ti-team">${famVon(s) ? esc(famVon(s).titel.replace(/^Les /, '')) : `${s.team ? flagHTML(s.team) : ''}${s.team || 'WM'}`}</span>
         <span class="ti-kurz" lang="${F.lang}">${esc(s.kurz)}</span><span class="ti-cost">${RAR[s.art]}${cost} Doppelte</span></button>`;
     }).join('')}</div>` : ''}
     <h3 class="tausch-h">Deine Doppelten</h3>
@@ -676,10 +720,11 @@ function doTrade(id, btn) {
   }
   S.neu.push(id); save();
   sfx.sticker();
-  leo(FP('echange_ok'));
+  leo(FP(isKaktus(n) ? 'kaktus_echange_ok' : 'echange_ok'));
   Sound.say(id, true);
   openSheet('tausch', tradeHTML(n, id));
-  if (view.name === 'album') { const y = window.scrollY; render(); window.scrollTo(0, y); }
+  if (view.name === 'album' && isKaktus(n)) kak().albumZeigen();
+  else if (view.name === 'album') { const y = window.scrollY; render(); window.scrollTo(0, y); }
   checkComplete(n);
 }
 
@@ -726,6 +771,7 @@ const MODES = [
   { k: 'schreiben', t: 'Schreiben', s: 'Richtig schreiben', ic: 'pencil' },
   { k: 'memory', t: 'Memory', s: 'Bild und Wort finden', ic: 'memory' },
   { k: 'test', t: 'Wörtlitest', s: 'Wie in der Schule', ic: 'test' },
+  { k: 'montre', t: 'Montre-moi !', s: () => `Körperteile bei ${F.name} zeigen`, ic: 'koerper', breit: true, nur: () => montreTeile().length > 0 },
 ];
 function sessionPreview() {
   const tasks = L.buildSession(words(), S, { length: S.settings.length, hilfe: S.settings.hilfe, round: S.round + 1 });
@@ -759,7 +805,7 @@ function homeHTML() {
       <p class="unit-sub">${g} von ${ws.length} Wörtern sicher · ${ws.filter(w => st(w.id).box > 0).length} angefangen</p>
     </section>
     <section class="modes">
-      ${MODES.map(m => `<button class="mode" data-act="mode" data-mode="${m.k}"><span class="mode-ic">${ICON[m.ic]}</span><span class="mode-t">${m.t}</span><span class="mode-s">${typeof m.s === 'function' ? m.s() : m.s}</span></button>`).join('')}
+      ${MODES.filter(m => !m.nur || m.nur()).map(m => `<button class="mode ${m.breit ? 'breit' : ''}" data-act="mode" data-mode="${m.k}"><span class="mode-ic">${ICON[m.ic]}</span><span class="mode-t">${m.t}</span><span class="mode-s">${typeof m.s === 'function' ? m.s() : m.s}</span></button>`).join('')}
     </section>
     ${F.code === 'fr' ? buchKnopfHTML() : ''}
     ${UNITS.length > 1 ? `<h3 class="more-title">Weitere Units</h3>
@@ -885,7 +931,7 @@ function showTask() {
   foot.innerHTML = '';
   if (t.kind === 'karte') {
     card.innerHTML = `<p class="ask">Neues Wort</p>${picHTML(w.id, 'big')}
-      <p class="fr" lang="${F.lang}">${frHTML(w)}</p>${soundBtns(w.id, w.typ === 'wort')}<p class="de">${esc(w.de)}</p>`;
+      <p class="${frKl(w)}" lang="${F.lang}">${frHTML(w)}</p>${soundBtns(w.id, w.typ === 'wort')}<p class="de">${esc(w.de)}</p>`;
     foot.innerHTML = `<button class="btn primary big" data-act="next" id="next-btn"><span><b>Weiter</b></span>${ICON.next}</button>`;
     return;
   }
@@ -905,7 +951,7 @@ function showTask() {
   }
   if (t.kind === 'waehlen_de') {
     const ch = L.choices(Q.pool, w);
-    card.innerHTML = `<p class="ask">Was heisst das auf Deutsch?</p><p class="fr" lang="${F.lang}">${frHTML(w)}</p>${soundBtns(w.id, false)}
+    card.innerHTML = `<p class="ask">Was heisst das auf Deutsch?</p><p class="${frKl(w)}" lang="${F.lang}">${frHTML(w)}</p>${soundBtns(w.id, false)}
       <div class="fb" id="fb" aria-live="polite"></div>
       <div class="grid4 words de-opts">${ch.map(c => `<button class="opt word-opt" data-act="choice" data-id="${c.id}">${esc(c.de)}</button>`).join('')}</div>`;
     return;
@@ -1156,7 +1202,7 @@ function resultHTML(res) {
     ${showPack ? `<section class="res-stk res-pack"><h2>${res.packs.length === 1 ? 'Neues Päckchen!' : `${res.packs.length} neue Päckchen!`}</h2>${packsGotHTML(res.packs)}</section>` : ''}
     ${res.mistakes.length ? `<section class="mistakes"><h2>Diese Wörter nochmals üben</h2>
       ${res.mistakes.map(m => { const w = WORD[m.id]; return `<div class="mis">${picHTML(w.id, 'mini')}<div><p class="de">${esc(w.de)}</p>
-        <p class="fr" lang="${F.lang}">${frHTML(w)}</p>${m.answer ? `<p class="yours" lang="${F.lang}">Deine Antwort: <s>${show(m.answer)}</s></p>` : ''}</div>
+        <p class="${frKl(w)}" lang="${F.lang}">${frHTML(w)}</p>${m.answer ? `<p class="yours" lang="${F.lang}">Deine Antwort: <s>${show(m.answer)}</s></p>` : ''}</div>
         <button class="snd-btn" data-act="say" data-id="${w.id}" aria-label="Anhören">${ICON.speaker}</button></div>`; }).join('')}
       <button class="btn primary" data-act="drill-mistakes">${ICON.pencil}<span>Diese ${res.mistakes.length} Wörter üben</span></button></section>` : ''}
     <section class="grow">
@@ -1183,7 +1229,7 @@ function kartenHTML() {
     <section class="flash" style="--u:${UNIT[S.unit].farbe}">
       <p class="flash-lz">${esc(D.listen.find(l => l.id === w.liste).teil)}${w.lz ? ` · Lernziel ${esc(w.lz)}` : ''}</p>
       ${picHTML(w.id, 'big')}
-      <p class="fr" lang="${F.lang}">${frHTML(w)}</p>${soundBtns(w.id, w.typ === 'wort')}<p class="de">${esc(w.de)}</p>
+      <p class="${frKl(w)}" lang="${F.lang}">${frHTML(w)}</p>${soundBtns(w.id, w.typ === 'wort')}<p class="de">${esc(w.de)}</p>
       <p class="lvl">${levelHTML(st(w.id).box)}<span>${LEVEL[st(w.id).box]}</span></p>
     </section>
     <div class="flash-nav">
@@ -1268,17 +1314,202 @@ const memDoneHTML = got => `<div class="sheet-head"><h2>Alle Paare gefunden!</h2
   ${got.stickers.length ? newStickersHTML(got.stickers) : got.packs.length ? packsGotHTML(got.packs) : `<img class="sheet-leo" src="${img(FP('jubel'))}" alt="">`}<p class="confirm-text">Du hast ${Q ? Q.moves : ''} Züge gebraucht.</p>
   <div class="confirm-actions"><button class="btn" data-act="home">Übersicht</button><button class="btn primary" data-act="mode" data-mode="memory">${ICON.again}<span>Nochmal</span></button></div></div>`;
 
+/* --------------------------------------------------------- Montre-moi ! (Unité 3, seit 2026-12-05)
+   Léo nennt einen Körperteil («Montre-moi la jambe gauche !»), man tippt ihn auf Léo an. Léo schaut einen an: seine linke
+   Seite ist auf der rechten Seite des Bildes. 10 Aufgaben aus den Körperteilen der gewählten Liste(n), sind es weniger als 4,
+   aus der ganzen Unité (le doigt nicht: zu klein zum Antippen). Zwei Versuche; die falsche Seite des richtigen Teils gibt
+   «Presque ! C'est ma gauche, pas la tienne !». Auf Anhieb richtig = 1 Päckchen-Punkt; gelernt werden das Wort des Teils
+   und das Wort für die Seite (wie beim Hören). Docs/App.md → Montre-moi. */
+const MONTRE_WORT = { u3_la_jambe: 'jambe', u3_le_bras: 'bras', u3_le_pied: 'pied', u3_la_main: 'main', u3_la_cuisse: 'cuisse',
+  u3_la_joue: 'joue', u3_la_poitrine: 'poitrine', u3p_le_front: 'front' };
+const MONTRE_FR = { jambe: ['la jambe', 1], bras: ['le bras', 0], pied: ['le pied', 0], main: ['la main', 1], cuisse: ['la cuisse', 1],
+  joue: ['la joue', 1], poitrine: ['la poitrine'], front: ['le front'] };    // [Text, weiblich?] – ohne Angabe: keine Seite
+/* Tippflächen auf img/leo_montre.webp: Kapseln [x1, y1, x2, y2, r] in % (x, y je der Breite bzw. Höhe; r in % der Breite).
+   _d = Léos rechte Seite (im Bild links). Gemessen am Original P:\Rohdaten\Woertlifrosch\Bilder\leo_montre.png
+   (Zuschnitt wie bilder.py --app); jambe ist das ganze Bein samt Oberschenkel, cuisse nur der Oberschenkel. */
+const MONTRE_ZONEN = {
+  front: [[47.1, 14.9, 52.9, 14.9, 4.9]], joue_d: [[35.6, 24.4, 35.6, 24.4, 5.2]], joue_g: [[64.4, 24.4, 64.4, 24.4, 5.2]],
+  poitrine: [[50.0, 37.0, 50.0, 42.7, 6.9]], bras_d: [[39.9, 34.2, 23.3, 41.8, 4.3]], bras_g: [[60.1, 34.2, 76.7, 41.8, 4.3]],
+  main_d: [[14.0, 42.1, 7.5, 41.4, 8.9]], main_g: [[86.0, 42.1, 92.5, 41.4, 8.9]],
+  cuisse_d: [[45.0, 56.6, 42.1, 71.8, 5.8]], cuisse_g: [[55.0, 56.6, 57.9, 71.8, 5.8]],
+  jambe_d: [[45.0, 56.6, 38.8, 83.1, 5.8]], jambe_g: [[55.0, 56.6, 61.2, 83.1, 5.8]],
+  pied_d: [[27.7, 90.1, 38.5, 89.5, 6.6]], pied_g: [[61.5, 89.5, 72.3, 90.1, 6.6]],
+};
+const MONTRE_SEITENWORT = { g: 'u3_gauche', d: 'u3_droit' };
+const MONTRE_HOCH = 1013 / 888;                                     // Höhe : Breite des Bildes
+function montreTeile() {
+  if (F.code !== 'fr') return [];
+  const teile = ws => ws.filter(w => MONTRE_WORT[w.id]);
+  const sel = teile(words());
+  return sel.length >= 4 ? sel : teile(unitWords(S.unit));
+}
+const montreZone = a => `${a.p}${MONTRE_FR[a.p].length > 1 ? `_${a.s}` : ''}`;
+const montreLinie = a => FP(`montre_${montreZone(a)}`);
+function montreText(a) {
+  const [t, w] = MONTRE_FR[a.p];
+  const seite = MONTRE_FR[a.p].length > 1 ? ` ${a.s === 'g' ? 'gauche' : w ? 'droite' : 'droit'}` : '';
+  return `Montre-moi ${t}${seite} !`;
+}
+function startMontre() {
+  const teile = montreTeile();
+  if (!teile.length) return;
+  const arten = [];
+  teile.forEach(w => { const p = MONTRE_WORT[w.id]; (MONTRE_FR[p].length > 1 ? ['g', 'd'] : ['']).forEach(s => arten.push({ id: w.id, p, s })); });
+  const list = [];
+  while (list.length < 10) {
+    const runde = arten.slice().sort(() => Math.random() - 0.5);
+    if (list.length && runde.length > 1 && montreZone(runde[0]) === montreZone(list[list.length - 1])) runde.push(runde.shift());
+    list.push(...runde);
+  }
+  list.length = 10;
+  Q = { montre: true, list, i: 0, versuch: 0, seiteFalsch: false, teilFalsch: false, richtig: 0, serie: 0, warten: false };
+  new Image().src = img(FP('montre'));
+  Sound.preload([...new Set(list.map(montreLinie))].concat([FP('montre_presque_g'), FP('montre_presque_d')]));
+  nav('montre');
+  Sound.say([...(voiceOn() ? [FP('modus_montre'), { pause: 300 }] : []), montreLinie(list[0])]);
+}
+function montreHTML() {
+  return `<div class="screen montre">
+    <header class="bar"><button class="icon-btn" data-act="quit" aria-label="Beenden">${ICON.close}</button><h1 class="bar-title" lang="fr">Montre-moi !</h1>
+      <span class="count" id="mt-zahl"></span></header>
+    <div class="mt-auftrag"><button class="snd-btn" data-act="mt-nochmal" aria-label="Nochmals hören">${ICON.speaker}</button><p lang="fr" id="mt-text"></p></div>
+    <p class="mt-tipp" id="mt-tipp">Tippe bei ${F.name} an, was er sagt.</p>
+    <div class="mt-leo" data-act="mt-tipp" role="button" aria-label="${F.name} von vorne – tippe den Körperteil an">
+      <img src="${img(FP('montre'))}" alt="" draggable="false">
+      <svg class="mt-zonen" viewBox="0 0 100 ${(100 * MONTRE_HOCH).toFixed(2)}" aria-hidden="true"></svg></div>
+    <div class="mt-fuss" id="mt-fuss"></div>
+  </div>`;
+}
+function montreZeigen() {
+  if (!Q || !Q.montre) return;
+  const a = Q.list[Q.i];
+  document.getElementById('mt-zahl').textContent = `${Q.i + 1}/${Q.list.length}`;
+  document.getElementById('mt-text').textContent = montreText(a);
+  document.getElementById('mt-fuss').innerHTML = '';
+  document.querySelector('.mt-zonen').innerHTML = '';
+  montreGroesse();
+}
+/* Léo so gross, dass Auftrag, Tipp und «Weiter» darunter noch Platz haben (auch wenn der Auftrag zwei Zeilen braucht) */
+function montreGroesse() {
+  const s = document.querySelector('.screen.montre'), l = s && s.querySelector('.mt-leo');
+  if (!l) return;
+  l.style.width = '';
+  let rest = 0;
+  for (const k of s.children) {
+    if (k === l) continue;
+    const cs = getComputedStyle(k), h = k.getBoundingClientRect().height;
+    rest += (k.id === 'mt-fuss' ? Math.max(h, parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 72) : h) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+  }
+  const breit = Math.floor((innerHeight - rest - 6) * 888 / 1013);
+  if (breit < l.getBoundingClientRect().width) l.style.width = `${Math.max(180, breit)}px`;
+}
+/* Zone zeichnen (SVG-Kapsel): cls = ok | falsch | loesung */
+function montreZeichnen(zone, cls) {
+  const svg = document.querySelector('.mt-zonen');
+  if (!svg) return;
+  svg.insertAdjacentHTML('beforeend', MONTRE_ZONEN[zone].map(([x1, y1, x2, y2, r]) => `<line class="${cls}" x1="${x1}" y1="${(y1 * MONTRE_HOCH).toFixed(2)}" x2="${x2}" y2="${(y2 * MONTRE_HOCH).toFixed(2)}" stroke-width="${2 * r}"/>`).join(''));
+}
+function montreTreffer(zone, px, py, W, H) {
+  return MONTRE_ZONEN[zone].some(([x1, y1, x2, y2, r]) => {
+    const ax = x1 * W / 100, ay = y1 * H / 100, bx = x2 * W / 100, by = y2 * H / 100, rr = r * W / 100;
+    const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, k = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
+    return Math.hypot(px - ax - k * dx, py - ay - k * dy) <= rr;
+  });
+}
+function montreTipp(cx, cy) {
+  if (!Q || !Q.montre || Q.warten) return;
+  const el = document.querySelector('.mt-leo img'), r = el.getBoundingClientRect();
+  const px = cx - r.left, py = cy - r.top, a = Q.list[Q.i], zone = montreZone(a);
+  const spiegel = MONTRE_FR[a.p].length > 1 ? `${a.p}_${a.s === 'g' ? 'd' : 'g'}` : null;
+  const fleck = document.createElement('i');
+  fleck.className = 'mt-fleck'; fleck.style.left = `${px}px`; fleck.style.top = `${py}px`;
+  el.parentElement.appendChild(fleck); setTimeout(() => fleck.remove(), 900);
+  const montreZeichnenFleck = () => fleck.classList.add('falsch');
+  if (montreTreffer(zone, px, py, r.width, r.height) && !(spiegel && montreTreffer(spiegel, px, py, r.width, r.height) && montreNaeher(spiegel, zone, px, py, r))) {
+    montreZeichnen(zone, 'ok');
+    const first = Q.versuch === 0 && !Q.seiteFalsch;
+    montreLernen(a, first ? 'first' : 'second', Q.seiteFalsch ? 'wrong' : first ? 'first' : 'second');
+    if (first) { Q.richtig++; Q.serie++; answerPoint(a.id); } else Q.serie = 0;
+    save();
+    sfx.right(Q.serie || 1);
+    if (first && voiceOn()) Sound.say(line.lob());
+    Q.warten = true;
+    timer = setTimeout(montreWeiter, first ? 1300 : 1100);
+    return;
+  }
+  Q.versuch++; Q.serie = 0;
+  sfx.wrong();
+  const tipp = document.getElementById('mt-tipp');
+  if (spiegel && montreTreffer(spiegel, px, py, r.width, r.height)) {
+    Q.seiteFalsch = true;
+    montreZeichnen(spiegel, 'falsch');
+    tipp.innerHTML = `Andere Seite! ${F.name} schaut dich an: <b>seine linke</b> Seite ist auf <b>deiner rechten</b>.`;
+    if (Q.versuch < 2) { Sound.say(FP(`montre_presque_${a.s}`)); return; }
+  } else {
+    Q.teilFalsch = true;
+    montreZeichnenFleck();
+    if (Q.versuch < 2) {
+      tipp.textContent = 'Noch nicht – hör nochmals gut hin!';
+      Sound.say([...(voiceOn() ? [line.fast(), { pause: 150 }] : []), montreLinie(a)]);
+      return;
+    }
+  }
+  // zweimal daneben: zeigen, wo es ist
+  montreZeichnen(zone, 'loesung');
+  montreLernen(a, Q.teilFalsch ? 'wrong' : 'second', Q.seiteFalsch ? 'wrong' : 'second');   // nur die Seite verwechselt: Teil gekannt
+  save();
+  Q.warten = true;
+  tipp.textContent = `Da ist es: ${montreText(a).replace('Montre-moi ', '').replace(' !', '')}.`;
+  Sound.say([...(voiceOn() ? [FP('loesung'), { pause: 150 }] : []), montreLinie(a)]);
+  document.getElementById('mt-fuss').innerHTML = `<button class="btn primary big" data-act="mt-weiter" id="next-btn"><span><b>Weiter</b></span>${ICON.next}</button>`;
+}
+/* Liegt der Tipp näher bei der Gegenseite? (nur in der Mitte, wo sich die Flächen berühren) */
+function montreNaeher(z1, z2, px, py, r) {
+  const mitte = z => { const k = MONTRE_ZONEN[z][0]; return [(k[0] + k[2]) / 2 * r.width / 100, (k[1] + k[3]) / 2 * r.height / 100]; };
+  const [ax, ay] = mitte(z1), [bx, by] = mitte(z2);
+  return Math.hypot(px - ax, py - ay) < Math.hypot(px - bx, py - by);
+}
+function montreLernen(a, teil, seite) {
+  S.w[a.id] = L.record(st(a.id), 'hoeren', teil, S.round, Date.now());
+  const sw = a.s && MONTRE_SEITENWORT[a.s];
+  if (sw && WORD[sw]) S.w[sw] = L.record(st(sw), 'hoeren', seite, S.round, Date.now());
+}
+function montreWeiter() {
+  clearTimeout(timer);
+  if (!Q || !Q.montre) return;
+  Q.i++; Q.versuch = 0; Q.seiteFalsch = false; Q.teilFalsch = false; Q.warten = false;
+  const tipp = document.getElementById('mt-tipp');
+  if (tipp) tipp.textContent = `Tippe bei ${F.name} an, was er sagt.`;
+  if (Q.i >= Q.list.length) return montreFertig();
+  montreZeigen();
+  Sound.say(montreLinie(Q.list[Q.i]));
+}
+function montreFertig() {
+  const got = checkStickers({ unit: S.unit }), n = Q.richtig, alle = Q.list.length;
+  Q.warten = true;
+  save();
+  sfx.done(); if (!reduced()) confetti(n === alle ? 70 : 40);
+  leo(n === alle ? FP('perfekt') : line.fertig());
+  setTimeout(() => {
+    if (!Q || !Q.montre) return;
+    openSheet('mt-fertig', `<div class="sheet-head"><h2>${n === alle ? 'Alles auf Anhieb richtig!' : n >= 7 ? 'Super gemacht!' : 'Geschafft!'}</h2></div><div class="sheet-body center">
+      ${got.packs.length ? packsGotHTML(got.packs) : `<img class="sheet-leo" src="${img(FP('jubel'))}" alt="">`}<p class="confirm-text"><b>${n}</b> von ${alle} auf Anhieb richtig gezeigt.</p>
+      <div class="confirm-actions"><button class="btn" data-act="home">Übersicht</button><button class="btn primary" data-act="mode" data-mode="montre">${ICON.again}<span>Nochmal</span></button></div></div>`);
+    if (got.packs.length) celebrate(got);
+  }, 900);
+}
+
 /* --------------------------------------------------------- Stickeralbum */
 /* Eine Seite je Unité, oben umschalten (albumN = gewählte Seite, sonst die Unité, die man gerade übt) */
 let albumN = null;
 const albumPage = () => (albumN && UNIT[albumN] && UNIT[albumN].aktiv ? albumN : S.unit);
-const PAGE_NAME = n => (isPanini(n) ? 'Coupe du monde' : 'Léo');
-function albumHTML() {
-  const n = albumPage(), page = unitStickers(n), have = new Set(S.stickers);
-  const tabs = ACTIVE.length > 1 ? `<div class="seg album-seg" role="radiogroup" aria-label="Albumseite">${ACTIVE.map(x => {
+const PAGE_NAME = n => (isKaktus(n) ? 'Cactus Rigolos' : isPanini(n) ? 'Coupe du monde' : 'Léo');
+const albumTabsHTML = n => (ACTIVE.length > 1 ? `<div class="seg album-seg" role="radiogroup" aria-label="Albumseite">${ACTIVE.map(x => {
     const dot = x.n !== n && (S.neu.some(id => STICKER[id].unit === x.n) || (isPanini(x.n) && packsPending(x.n) > 0));
     return `<button role="radio" aria-checked="${x.n === n}" data-act="album-page" data-v="${x.n}">${x.titel} · ${PAGE_NAME(x.n)}${dot ? ' <i class="dot"></i>' : ''}</button>`;
-  }).join('')}</div>` : '';
+  }).join('')}</div>` : '');
+function albumHTML() {
+  const n = albumPage(), page = unitStickers(n), have = new Set(S.stickers), tabs = albumTabsHTML(n);
   return `<div class="screen album ${isPanini(n) ? 'panini' : ''}">
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Zurück">${ICON.back}</button><h1 class="bar-title">Stickeralbum</h1><span class="count">${page.filter(s => have.has(s.id)).length}/${page.length}</span></header>
     ${tabs}${isPanini(n) ? paniniPageHTML(n) : leoPageHTML(n)}
@@ -1304,9 +1535,9 @@ function leoPageHTML(n) {
     <section class="album-grid">${glitzer.map(slot).join('')}</section>`;
 }
 /* Panini-Seite: wie ein echtes Album – je Mannschaft ein Feld in ihren Farben, leere Plätze mit Nummer und Aufschrift */
-const RAR_LABEL = { normal: '', glitzer: '★', gold: '★★', diamant: '★★★' };
-const RAR_TAG = { glitzer: '★ Glitzer', gold: '★★ Gold', diamant: '★★★ Diamant' };
-const RAR_TEXT = { glitzer: '★ Glitzer: selten', gold: '★★ Gold: super selten', diamant: '★★★ Diamant: ultra selten' };
+const RAR_LABEL = { normal: '', glitzer: '★', gold: '★★', diamant: '★★★', selten: '★', legendaer: '★★', mystisch: '★★★' };
+const RAR_TAG = { glitzer: '★ Glitzer', gold: '★★ Gold', diamant: '★★★ Diamant', selten: '★ Selten', legendaer: '★★ Legendär', mystisch: '★★★ Mystisch' };
+const RAR_TEXT = { glitzer: '★ Glitzer: selten', gold: '★★ Gold: super selten', diamant: '★★★ Diamant: ultra selten', selten: '★ Selten', legendaer: '★★ Legendär: super selten', mystisch: '★★★ Mystisch: ultra selten' };
 const DIAMANT_FARBEN = '--t1:#2B3F9E;--t2:#8FDCFF';                 // Band der Diamant-Karten (seit 2026-11-15; ihr Feld kommt zuoberst, Nr. 1–4)
 function paniniPageHTML(n) {
   const have = new Set(S.stickers), neu = new Set(S.neu), page = unitStickers(n), got = page.filter(s => have.has(s.id)).length;
@@ -1337,7 +1568,7 @@ function stickerSheetHTML(id) {
     return `<div class="sheet-head"><h2 lang="${F.lang}">${esc(s.titel)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schliessen">${ICON.close}</button></div>
     <div class="sheet-body center stk-sheet">${cardHTML(id, 'big')}
       <button class="snd-btn" data-act="say-sticker" data-id="${id}" aria-label="Anhören">${ICON.speaker}</button>
-      <p class="de">${esc(s.de)}</p><p class="set-note">Nr. ${NUM[id]}${RAR_TEXT[s.art] ? ` · ${RAR_TEXT[s.art]}` : ''}${k ? ` · ${k}× doppelt` : ''}</p></div>`;
+      <p class="de">${esc(s.de)}</p><p class="set-note">Nr. ${NUM[id]}${famVon(s) ? ` · ${esc(famVon(s).de)}` : ''}${RAR_TEXT[s.art] ? ` · ${RAR_TEXT[s.art]}` : ''}${k ? ` · ${k}× doppelt` : ''}</p>${isKaktus(s.unit) && !S.klebt.includes(id) ? '<p class="set-note">Liegt in der Ablage – kleb ihn ins Album!</p>' : ''}</div>`;
   }
   return `<div class="sheet-head"><h2 lang="${F.lang}">${esc(s.titel)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schliessen">${ICON.close}</button></div>
   <div class="sheet-body center stk-sheet">${stickerImg(id, 'big')}
@@ -1527,6 +1758,7 @@ window.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - s.t < 800) heftBlaettern(dx < 0 ? 1 : -1);
 });
 window.addEventListener('resize', () => { if (view.name === 'album' && F.code === 'en' && !HF.busy) heftZeigen(); });
+window.addEventListener('resize', () => { if (view.name === 'montre') montreGroesse(); });
 
 /* ----------------------------------------------------------- Sammelbuch
    Wie beim Rechentiger und Wörtli-Panda (2026-10-26): ein Buch zum freien Einkleben der Léo-Sticker (ohne Panini-Karten) – aus dem Stapel unten auf eine Seite
@@ -2077,6 +2309,7 @@ function onClick(e) {
       const m = b.dataset.mode;
       if (m === 'karten') { karteI = 0; nav('karten'); if (voiceOn() && S.settings.autoplay) Sound.say([FP('modus_karten'), { pause: 200 }, words()[0].id]); }
       else if (m === 'memory') startMemory();
+      else if (m === 'montre') startMontre();
       else if (m === 'test') startTest();
       else startDrill(m);
       break;
@@ -2085,6 +2318,7 @@ function onClick(e) {
     case 'teil': S.teil = b.dataset.v; save(); sfx.tap(); render(); break;
     case 'album':
       sfx.tap(); albumN = b.dataset.unit ? +b.dataset.unit : S.unit; nav('album');
+      if (isKaktus(albumPage())) break;                        // sein erster Satz kommt in render()
       if (!S.albumSeen) { S.albumSeen = true; save(); leo(FP('album')); }
       else if (S.stickers.length === D.stickers.length) leo(FP('album_voll'));
       break;
@@ -2127,6 +2361,9 @@ function onClick(e) {
     case 'liste': openSheet('liste', listeHTML()); break;
     case 'karte-go': karteI = +b.dataset.i; closeSheet(true); render(); break;
     case 'flip': flip(+b.dataset.i); break;
+    case 'mt-tipp': montreTipp(e.clientX, e.clientY); montreGroesse(); break;
+    case 'mt-nochmal': if (Q && Q.montre) Sound.say(montreLinie(Q.list[Q.i])); break;
+    case 'mt-weiter': montreWeiter(); break;
     case 'toggle': {
       const key = b.dataset.key, val = !S.settings[key];
       S.settings[key] = val; save(); sfx.tap();
@@ -2166,11 +2403,13 @@ function onClick(e) {
       try { ev.prompt(); ev.userChoice.then(c => { if (c && c.outcome === 'accepted') { S.installed = true; save(); } refreshInstall(); }).catch(refreshInstall); } catch (err) { refreshInstall(); }
       break;
     }
+    default: if (act.startsWith('ka-')) kak().klick(act, b);         // Kaktus-Album und sein Päckchen (kaktus.js)
   }
 }
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey) return;
   if (e.target && e.target.tagName === 'INPUT') return;
+  if (KAK && (KAK.packOffen() || (view.name === 'album' && !sheetOpen)) && KAK.taste(e)) return;   // Kaktus: Päckchen, Blättern
   if (PK) {                                                    // Päckchen: Leertaste/Enter = aufreissen bzw. nächsten umdrehen
     if (e.key === 'Escape') closePack();
     else if (e.key === ' ' || e.key === 'Enter') { if (!PK.torn) tearPack(); else { const i = PK.got.findIndex((g, k) => !PK.shown.has(k)); if (i >= 0) flipCard(i); } }
@@ -2232,7 +2471,7 @@ if ('serviceWorker' in navigator && window.BUILD !== 'dev' && (location.protocol
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) return;
-    if (['task', 'result', 'memory', 'buch'].includes(view.name)) reloadPending = true; else location.reload();
+    if (['task', 'result', 'memory', 'montre', 'buch'].includes(view.name)) reloadPending = true; else location.reload();
   });
 }
 })();

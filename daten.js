@@ -40,6 +40,26 @@ window.DATEN = {
    "farbe": "#2E9BD6",
    "aktiv": true,
    "album": "panini"
+  },
+  {
+   "id": "3",
+   "unit": 3,
+   "teil": "Vocabulaire",
+   "titel": "Unité 3",
+   "thema": "",
+   "farbe": "#3FA34D",
+   "aktiv": true,
+   "album": "kaktus"
+  },
+  {
+   "id": "3p",
+   "unit": 3,
+   "teil": "Vocabulaire plus",
+   "titel": "Unité 3",
+   "thema": "",
+   "farbe": "#3FA34D",
+   "aktiv": true,
+   "album": "kaktus"
   }
  ],
  "woerter": [
@@ -1472,6 +1492,784 @@ window.DATEN = {
    "typ": "phrase",
    "antworten": [
     "la corbeille à papier"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_sportif",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "sportif/sportive",
+   "de": "sportlich",
+   "typ": "wort",
+   "antworten": [
+    "sportif/sportive",
+    "sportif",
+    "sportive",
+    "sportif / sportive"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_nouveau",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "nouveau/nouvelle",
+   "de": "neu",
+   "typ": "wort",
+   "antworten": [
+    "nouveau/nouvelle",
+    "nouveau",
+    "nouvelle",
+    "nouveau / nouvelle"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_les_personnes_handicapees",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "les personnes handicapées",
+   "de": "Menschen mit Behinderungen",
+   "typ": "phrase",
+   "antworten": [
+    "les personnes handicapées"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_rouler",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "rouler",
+   "de": "rollen, fahren",
+   "typ": "wort",
+   "antworten": [
+    "rouler"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_aider",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "aider",
+   "de": "helfen",
+   "typ": "wort",
+   "antworten": [
+    "aider"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_regarder",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "regarder",
+   "de": "schauen",
+   "typ": "wort",
+   "antworten": [
+    "regarder"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_parler",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "parler",
+   "de": "sprechen",
+   "typ": "wort",
+   "antworten": [
+    "parler"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_penser",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "penser",
+   "de": "denken",
+   "typ": "wort",
+   "antworten": [
+    "penser"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_manger",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "manger",
+   "de": "essen",
+   "typ": "wort",
+   "antworten": [
+    "manger"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_trouver",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "trouver",
+   "de": "finden",
+   "typ": "wort",
+   "antworten": [
+    "trouver"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_montrer",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "montrer",
+   "de": "zeigen",
+   "typ": "wort",
+   "antworten": [
+    "montrer"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_oublier",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "oublier",
+   "de": "vergessen",
+   "typ": "wort",
+   "antworten": [
+    "oublier"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_aller",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "aller",
+   "de": "gehen",
+   "typ": "wort",
+   "antworten": [
+    "aller"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_comme_les_autres",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "comme les autres",
+   "de": "wie die anderen",
+   "typ": "phrase",
+   "antworten": [
+    "comme les autres"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_je_peux",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "je peux",
+   "de": "ich kann, ich darf",
+   "typ": "wort",
+   "antworten": [
+    "je peux"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_tout_le_monde",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "tout le monde",
+   "de": "alle",
+   "typ": "phrase",
+   "antworten": [
+    "tout le monde"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_jambe",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "la jambe",
+   "de": "das Bein",
+   "typ": "wort",
+   "antworten": [
+    "la jambe"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_le_bras",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "le bras",
+   "de": "der Arm",
+   "typ": "wort",
+   "antworten": [
+    "le bras"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_un_oiseau",
+   "liste": "3",
+   "unit": 3,
+   "lz": "1",
+   "fr": "un oiseau",
+   "de": "ein Vogel",
+   "typ": "wort",
+   "antworten": [
+    "un oiseau"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_etre",
+   "liste": "3",
+   "unit": 3,
+   "lz": "S",
+   "fr": "être",
+   "de": "sein",
+   "typ": "wort",
+   "antworten": [
+    "être"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_avoir",
+   "liste": "3",
+   "unit": 3,
+   "lz": "S",
+   "fr": "avoir",
+   "de": "haben",
+   "typ": "wort",
+   "antworten": [
+    "avoir"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_soif",
+   "liste": "3",
+   "unit": 3,
+   "lz": "S",
+   "fr": "la soif",
+   "de": "der Durst",
+   "typ": "wort",
+   "antworten": [
+    "la soif"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_faim",
+   "liste": "3",
+   "unit": 3,
+   "lz": "S",
+   "fr": "la faim",
+   "de": "der Hunger",
+   "typ": "wort",
+   "antworten": [
+    "la faim"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_j_ai_faim",
+   "liste": "3",
+   "unit": 3,
+   "lz": "S",
+   "fr": "J'ai faim.",
+   "de": "Ich habe Hunger.",
+   "typ": "phrase",
+   "antworten": [
+    "J'ai faim."
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_droit",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "droit/droite",
+   "de": "rechts",
+   "typ": "wort",
+   "antworten": [
+    "droit/droite",
+    "droit",
+    "droite",
+    "droit / droite"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_gauche",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "gauche/gauche",
+   "de": "links",
+   "typ": "wort",
+   "antworten": [
+    "gauche",
+    "gauche/gauche",
+    "gauche / gauche"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_le_pied",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "le pied",
+   "de": "der Fuss",
+   "typ": "wort",
+   "antworten": [
+    "le pied"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_taper_du_pied_gauche",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "taper du pied gauche",
+   "de": "mit dem linken Fuss stampfen",
+   "typ": "phrase",
+   "antworten": [
+    "taper du pied gauche"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_le_doigt",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "le doigt",
+   "de": "der Finger",
+   "typ": "wort",
+   "antworten": [
+    "le doigt"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_claquer_des_doigts",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "claquer des doigts",
+   "de": "mit den Fingern schnippen",
+   "typ": "phrase",
+   "antworten": [
+    "claquer des doigts"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_main",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "la main",
+   "de": "die Hand",
+   "typ": "wort",
+   "antworten": [
+    "la main"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_frapper_dans_les_mains",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "frapper dans les mains",
+   "de": "in die Hände klatschen",
+   "typ": "phrase",
+   "antworten": [
+    "frapper dans les mains"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_poitrine",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "la poitrine",
+   "de": "die Brust",
+   "typ": "wort",
+   "antworten": [
+    "la poitrine"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_taper_sur_la_poitrine",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "taper avec la main droite sur la poitrine",
+   "de": "mit der rechten Hand auf die Brust schlagen",
+   "typ": "phrase",
+   "antworten": [
+    "taper avec la main droite sur la poitrine"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_cuisse",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "la cuisse",
+   "de": "der Oberschenkel",
+   "typ": "wort",
+   "antworten": [
+    "la cuisse"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_frapper_sur_la_cuisse",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "frapper la main gauche sur la cuisse gauche",
+   "de": "mit der linken Hand auf den linken Oberschenkel schlagen",
+   "typ": "phrase",
+   "antworten": [
+    "frapper la main gauche sur la cuisse gauche"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_la_joue",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "la joue",
+   "de": "die Wange",
+   "typ": "wort",
+   "antworten": [
+    "la joue"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3_frapper_sur_les_joues",
+   "liste": "3",
+   "unit": 3,
+   "lz": "3",
+   "fr": "frapper sur les joues",
+   "de": "auf die Wangen schlagen",
+   "typ": "phrase",
+   "antworten": [
+    "frapper sur les joues"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_un_entrainement",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "un entraînement",
+   "de": "ein Training",
+   "typ": "wort",
+   "antworten": [
+    "un entraînement"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_le_front",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "le front",
+   "de": "die Stirn",
+   "typ": "wort",
+   "antworten": [
+    "le front"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_les_gens",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "les gens",
+   "de": "die Leute",
+   "typ": "wort",
+   "antworten": [
+    "les gens"
+   ],
+   "hinweis": "(m/f pl)"
+  },
+  {
+   "id": "u3p_le_fauteuil_roulant",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "le fauteuil roulant",
+   "de": "der Rollstuhl",
+   "typ": "phrase",
+   "antworten": [
+    "le fauteuil roulant"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_le_rhume",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "le rhume",
+   "de": "die Erkältung, der Schnupfen",
+   "typ": "wort",
+   "antworten": [
+    "le rhume"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_une_fois_deux_fois",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "une fois, deux fois",
+   "de": "einmal, zweimal",
+   "typ": "phrase",
+   "antworten": [
+    "une fois, deux fois",
+    "une fois deux fois"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_dans_la_rue",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "dans la rue",
+   "de": "auf der Strasse",
+   "typ": "phrase",
+   "antworten": [
+    "dans la rue"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_difficile",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "difficile/difficile",
+   "de": "schwierig",
+   "typ": "wort",
+   "antworten": [
+    "difficile",
+    "difficile/difficile",
+    "difficile / difficile"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_different",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "différent/différente",
+   "de": "anders, verschieden",
+   "typ": "wort",
+   "antworten": [
+    "différent/différente",
+    "différent",
+    "différente",
+    "différent / différente"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_costaud",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "costaud/costaude",
+   "de": "kräftig, stark",
+   "typ": "wort",
+   "antworten": [
+    "costaud/costaude",
+    "costaud",
+    "costaude",
+    "costaud / costaude"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_capable",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "capable/capable (cap)",
+   "de": "fähig",
+   "typ": "wort",
+   "antworten": [
+    "capable",
+    "cap",
+    "capable/capable",
+    "capable (cap)",
+    "capable/capable (cap)"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_traiter",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "traiter",
+   "de": "behandeln",
+   "typ": "wort",
+   "antworten": [
+    "traiter"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_traverser",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "traverser",
+   "de": "überqueren",
+   "typ": "wort",
+   "antworten": [
+    "traverser"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_imaginer",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "imaginer",
+   "de": "sich vorstellen",
+   "typ": "wort",
+   "antworten": [
+    "imaginer"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_fonctionner",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "fonctionner",
+   "de": "funktionieren",
+   "typ": "wort",
+   "antworten": [
+    "fonctionner"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_voler",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "voler",
+   "de": "fliegen",
+   "typ": "wort",
+   "antworten": [
+    "voler"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_monter",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "monter",
+   "de": "hinaufsteigen, hinaufgehen",
+   "typ": "wort",
+   "antworten": [
+    "monter"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_comprendre",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "1",
+   "fr": "comprendre",
+   "de": "verstehen",
+   "typ": "wort",
+   "antworten": [
+    "comprendre"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_le_mouvement",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "3",
+   "fr": "le mouvement",
+   "de": "die Bewegung",
+   "typ": "wort",
+   "antworten": [
+    "le mouvement"
+   ],
+   "hinweis": ""
+  },
+  {
+   "id": "u3p_bouger",
+   "liste": "3p",
+   "unit": 3,
+   "lz": "3",
+   "fr": "bouger",
+   "de": "bewegen",
+   "typ": "wort",
+   "antworten": [
+    "bouger"
    ],
    "hinweis": ""
   }
@@ -3660,6 +4458,1386 @@ window.DATEN = {
    "rolle": "Attaquant",
    "bedingung": "",
    "format": "hoch"
+  },
+  {
+   "id": "k3_mys_fantome",
+   "unit": 3,
+   "team": "MYS",
+   "art": "mystisch",
+   "titel": "Le Fantôme du désert",
+   "de": "Das Gespenst der Wüste",
+   "kurz": "Le Fantôme",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mys_mage",
+   "unit": 3,
+   "team": "MYS",
+   "art": "mystisch",
+   "titel": "Le Mage des Étoiles",
+   "de": "Der Sternenmagier",
+   "kurz": "Le Mage",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mys_fee",
+   "unit": 3,
+   "team": "MYS",
+   "art": "mystisch",
+   "titel": "La Fée de la Lune",
+   "de": "Die Mondfee",
+   "kurz": "La Fée",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mys_cristal",
+   "unit": 3,
+   "team": "MYS",
+   "art": "mystisch",
+   "titel": "Le Géant de Cristal",
+   "de": "Der Kristallriese",
+   "kurz": "Le Géant",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_leg_roi",
+   "unit": 3,
+   "team": "LEG",
+   "art": "legendaer",
+   "titel": "Le Roi Piquant",
+   "de": "Der Stachelkönig",
+   "kurz": "Le Roi",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_leg_leo",
+   "unit": 3,
+   "team": "LEG",
+   "art": "legendaer",
+   "titel": "Léo le Cactus",
+   "de": "Léo als Kaktus",
+   "kurz": "Léo",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_leg_reine",
+   "unit": 3,
+   "team": "LEG",
+   "art": "legendaer",
+   "titel": "La Reine des Fleurs",
+   "de": "Die Blumenkönigin",
+   "kurz": "La Reine",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_leg_sage",
+   "unit": 3,
+   "team": "LEG",
+   "art": "legendaer",
+   "titel": "Le Grand Sage",
+   "de": "Der grosse Weise",
+   "kurz": "Le Sage",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_leg_champion",
+   "unit": 3,
+   "team": "LEG",
+   "art": "legendaer",
+   "titel": "Le Champion d'Or",
+   "de": "Der goldene Champion",
+   "kurz": "Le Champion",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_leg_chevalier",
+   "unit": 3,
+   "team": "LEG",
+   "art": "legendaer",
+   "titel": "Le Chevalier du Désert",
+   "de": "Der Wüstenritter",
+   "kurz": "Le Chevalier",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_ecusson",
+   "unit": 3,
+   "team": "SPO",
+   "art": "selten",
+   "titel": "L'écusson des Sportifs",
+   "de": "Das Wappen der Sportlichen",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_equipe",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "L'équipe des Sportifs",
+   "de": "Die Mannschaft der Sportlichen",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_spo_costaud",
+   "unit": 3,
+   "team": "SPO",
+   "art": "selten",
+   "titel": "Max le Costaud",
+   "de": "Max, der Kräftige",
+   "kurz": "Max",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_sportive",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Rita la Sportive",
+   "de": "Rita, die Sportliche",
+   "kurz": "Rita",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_bulle",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Bulle à l'entraînement",
+   "de": "Bulle beim Training",
+   "kurz": "Bulle",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_boxeur",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Paco le Boxeur",
+   "de": "Paco, der Boxer",
+   "kurz": "Paco",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_gymnaste",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Lili la Gymnaste",
+   "de": "Lili, die Turnerin",
+   "kurz": "Lili",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_sauteur",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Hugo le Sauteur",
+   "de": "Hugo, der Hochspringer",
+   "kurz": "Hugo",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_cycliste",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Zoé la Cycliste",
+   "de": "Zoé, die Velofahrerin",
+   "kurz": "Zoé",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_gardien",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Tom le Gardien",
+   "de": "Tom, der Goalie",
+   "kurz": "Tom",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_tennis",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Oscar au tennis",
+   "de": "Oscar beim Tennis",
+   "kurz": "Oscar",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_spo_lanceuse",
+   "unit": 3,
+   "team": "SPO",
+   "art": "normal",
+   "titel": "Léa la Lanceuse",
+   "de": "Léa, die Speerwerferin",
+   "kurz": "Léa",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_ecusson",
+   "unit": 3,
+   "team": "ROU",
+   "art": "selten",
+   "titel": "L'écusson des Rouleurs",
+   "de": "Das Wappen der Roller",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_equipe",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "L'équipe des Rouleurs",
+   "de": "Die Mannschaft der Roller",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_rou_sam",
+   "unit": 3,
+   "team": "ROU",
+   "art": "selten",
+   "titel": "Sam le Rouleur",
+   "de": "Sam, der Roller",
+   "kurz": "Sam",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_nina",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Nina et son fauteuil roulant",
+   "de": "Nina und ihr Rollstuhl",
+   "kurz": "Nina",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_ricky",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Ricky le Skateur",
+   "de": "Ricky, der Skater",
+   "kurz": "Ricky",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_mia",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Mia en rollers",
+   "de": "Mia auf Inlineskates",
+   "kurz": "Mia",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_gus",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Gus, capable de tout",
+   "de": "Gus kann alles",
+   "kurz": "Gus",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_lola",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Lola en trottinette",
+   "de": "Lola auf dem Trottinett",
+   "kurz": "Lola",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_felix",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Félix, comme les autres",
+   "de": "Félix, wie die anderen",
+   "kurz": "Félix",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_bruno",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Bruno et sa caisse à savon",
+   "de": "Bruno und seine Seifenkiste",
+   "kurz": "Bruno",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_coco",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Coco en patins à roulettes",
+   "de": "Coco auf Rollschuhen",
+   "kurz": "Coco",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_rou_theo",
+   "unit": 3,
+   "team": "ROU",
+   "art": "normal",
+   "titel": "Théo et son longboard",
+   "de": "Théo und sein Longboard",
+   "kurz": "Théo",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_ecusson",
+   "unit": 3,
+   "team": "MUS",
+   "art": "selten",
+   "titel": "L'écusson des Musiciens",
+   "de": "Das Wappen der Musikanten",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_equipe",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "L'équipe des Musiciens",
+   "de": "Die Mannschaft der Musikanten",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_mus_dj",
+   "unit": 3,
+   "team": "MUS",
+   "art": "selten",
+   "titel": "DJ Bouge-Bouge",
+   "de": "DJ Beweg-dich",
+   "kurz": "DJ",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_clara",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Clara claque des doigts",
+   "de": "Clara schnippt mit den Fingern",
+   "kurz": "Clara",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_fred",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Fred frappe dans les mains",
+   "de": "Fred klatscht in die Hände",
+   "kurz": "Fred",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_tina",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Tina tape du pied",
+   "de": "Tina stampft mit dem Fuss",
+   "kurz": "Tina",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_jojo",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Jojo au djembé",
+   "de": "Jojo am Djembé",
+   "kurz": "Jojo",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_ana",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Ana à la guitare",
+   "de": "Ana an der Gitarre",
+   "kurz": "Ana",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_momo",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Momo et le mouvement",
+   "de": "Momo und die Bewegung",
+   "kurz": "Momo",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_pia",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Pia à la trompette",
+   "de": "Pia an der Trompete",
+   "kurz": "Pia",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_victor",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Victor au violon",
+   "de": "Victor an der Geige",
+   "kurz": "Victor",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_mus_lulu",
+   "unit": 3,
+   "team": "MUS",
+   "art": "normal",
+   "titel": "Lulu au clavier",
+   "de": "Lulu am Keyboard",
+   "kurz": "Lulu",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_ecusson",
+   "unit": 3,
+   "team": "GOU",
+   "art": "selten",
+   "titel": "L'écusson des Gourmands",
+   "de": "Das Wappen der Schleckmäuler",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_equipe",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "L'équipe des Gourmands",
+   "de": "Die Mannschaft der Schleckmäuler",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_gou_gaston",
+   "unit": 3,
+   "team": "GOU",
+   "art": "selten",
+   "titel": "Gaston a faim",
+   "de": "Gaston hat Hunger",
+   "kurz": "Gaston",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_suzie",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Suzie a soif",
+   "de": "Suzie hat Durst",
+   "kurz": "Suzie",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_marcel",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Marcel le Cuisinier",
+   "de": "Marcel, der Koch",
+   "kurz": "Marcel",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_lucie",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Lucie et sa glace",
+   "de": "Lucie und ihr Glace",
+   "kurz": "Lucie",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_paul",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Paul et sa pizza",
+   "de": "Paul und seine Pizza",
+   "kurz": "Paul",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_rosa",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Rosa la Pâtissière",
+   "de": "Rosa, die Konditorin",
+   "kurz": "Rosa",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_nono",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Nono le Goûteur",
+   "de": "Nono, der Vorkoster",
+   "kurz": "Nono",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_babette",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Babette au marché",
+   "de": "Babette auf dem Markt",
+   "kurz": "Babette",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_hector",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Hector le Serveur",
+   "de": "Hector, der Kellner",
+   "kurz": "Hector",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_gou_tim",
+   "unit": 3,
+   "team": "GOU",
+   "art": "normal",
+   "titel": "Tim mange des frites",
+   "de": "Tim isst Pommes frites",
+   "kurz": "Tim",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_ecusson",
+   "unit": 3,
+   "team": "PEN",
+   "art": "selten",
+   "titel": "L'écusson des Penseurs",
+   "de": "Das Wappen der Denker",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_equipe",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "L'équipe des Penseurs",
+   "de": "Die Mannschaft der Denker",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_pen_imagine",
+   "unit": 3,
+   "team": "PEN",
+   "art": "selten",
+   "titel": "Professeur Imagine",
+   "de": "Professor Stell-dir-vor",
+   "kurz": "Prof",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_margot",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Margot pense",
+   "de": "Margot denkt",
+   "kurz": "Margot",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_ernest",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Ernest oublie tout",
+   "de": "Ernest vergisst alles",
+   "kurz": "Ernest",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_ada",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Ada et son robot",
+   "de": "Ada und ihr Roboter",
+   "kurz": "Ada",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_noe",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Noé l'Astronome",
+   "de": "Noé, der Astronom",
+   "kurz": "Noé",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_camille",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Camille comprend tout",
+   "de": "Camille versteht alles",
+   "kurz": "Camille",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_rene",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "René le Bricoleur",
+   "de": "René, der Bastler",
+   "kurz": "René",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_iris",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Iris la Chimiste",
+   "de": "Iris, die Chemikerin",
+   "kurz": "Iris",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_leon",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Léon aux échecs",
+   "de": "Léon beim Schach",
+   "kurz": "Léon",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_pen_yuki",
+   "unit": 3,
+   "team": "PEN",
+   "art": "normal",
+   "titel": "Yuki la Peintre",
+   "de": "Yuki, die Malerin",
+   "kurz": "Yuki",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_ecusson",
+   "unit": 3,
+   "team": "VOY",
+   "art": "selten",
+   "titel": "L'écusson des Voyageurs",
+   "de": "Das Wappen der Reisenden",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_equipe",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "L'équipe des Voyageurs",
+   "de": "Die Mannschaft der Reisenden",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_voy_capitaine",
+   "unit": 3,
+   "team": "VOY",
+   "art": "selten",
+   "titel": "Capitaine Vole-Haut",
+   "de": "Kapitän Flieg-hoch",
+   "kurz": "Capitaine",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_anouk",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Anouk monte",
+   "de": "Anouk klettert hinauf",
+   "kurz": "Anouk",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_pablo",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Pablo traverse le pont",
+   "de": "Pablo überquert die Brücke",
+   "kurz": "Pablo",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_elsa",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Elsa et l'oiseau",
+   "de": "Elsa und der Vogel",
+   "kurz": "Elsa",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_marco",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Marco va loin",
+   "de": "Marco geht weit",
+   "kurz": "Marco",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_louise",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Louise en montgolfière",
+   "de": "Louise im Heissluftballon",
+   "kurz": "Louise",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_simon",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Simon en kayak",
+   "de": "Simon im Kajak",
+   "kurz": "Simon",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_jade",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Jade la Photographe",
+   "de": "Jade, die Fotografin",
+   "kurz": "Jade",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_basile",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Basile à dos de chameau",
+   "de": "Basile auf dem Kamel",
+   "kurz": "Basile",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_voy_ines",
+   "unit": 3,
+   "team": "VOY",
+   "art": "normal",
+   "titel": "Inès en parachute",
+   "de": "Inès am Fallschirm",
+   "kurz": "Inès",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_ecusson",
+   "unit": 3,
+   "team": "NOU",
+   "art": "selten",
+   "titel": "L'écusson des Petits Nouveaux",
+   "de": "Das Wappen der Kleinen Neuen",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_equipe",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "L'équipe des Petits Nouveaux",
+   "de": "Die Mannschaft der Kleinen Neuen",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_nou_bourgeon",
+   "unit": 3,
+   "team": "NOU",
+   "art": "selten",
+   "titel": "Bébé Bourgeon",
+   "de": "Baby Knospe",
+   "kurz": "Bourgeon",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_pepin",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Pépin le Nouveau",
+   "de": "Pépin, der Neue",
+   "kurz": "Pépin",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_mimi",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Mimi dans son pot",
+   "de": "Mimi in ihrem Topf",
+   "kurz": "Mimi",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_jumeaux",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Pim et Pam, les jumeaux",
+   "de": "Pim und Pam, die Zwillinge",
+   "kurz": "Pim et Pam",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_lou",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Lou fait ses premiers pas",
+   "de": "Lou macht die ersten Schritte",
+   "kurz": "Lou",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_nouga",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Nouga et l'arrosoir",
+   "de": "Nouga und die Giesskanne",
+   "kurz": "Nouga",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_pompon",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Pompon le Curieux",
+   "de": "Pompon, der Neugierige",
+   "kurz": "Pompon",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_zaza",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Zaza et le ballon",
+   "de": "Zaza und der Ballon",
+   "kurz": "Zaza",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_kiki",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Kiki la Surprise",
+   "de": "Kiki, die Überraschung",
+   "kurz": "Kiki",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_nou_titou",
+   "unit": 3,
+   "team": "NOU",
+   "art": "normal",
+   "titel": "Titou et son doudou",
+   "de": "Titou und sein Kuscheltier",
+   "kurz": "Titou",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_ecusson",
+   "unit": 3,
+   "team": "HER",
+   "art": "selten",
+   "titel": "L'écusson des Héros",
+   "de": "Das Wappen der Helden",
+   "kurz": "Écusson",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_equipe",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "L'équipe des Héros",
+   "de": "Die Mannschaft der Helden",
+   "kurz": "Équipe",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_her_docteur",
+   "unit": 3,
+   "team": "HER",
+   "art": "selten",
+   "titel": "Docteur Piquant",
+   "de": "Doktor Stachel",
+   "kurz": "Docteur",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_mila",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Mila la Pompière",
+   "de": "Mila, die Feuerwehrfrau",
+   "kurz": "Mila",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_ben",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Ben aide dans la rue",
+   "de": "Ben hilft auf der Strasse",
+   "kurz": "Ben",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_remi",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Rémi a un rhume",
+   "de": "Rémi hat einen Schnupfen",
+   "kurz": "Rémi",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_nadia",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Nadia l'Infirmière",
+   "de": "Nadia, die Pflegefachfrau",
+   "kurz": "Nadia",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_gaspard",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Gaspard le Sauveteur",
+   "de": "Gaspard, der Rettungsschwimmer",
+   "kurz": "Gaspard",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_clemence",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Clémence la Policière",
+   "de": "Clémence, die Polizistin",
+   "kurz": "Clémence",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_ruben",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Ruben l'Ambulancier",
+   "de": "Ruben, der Rettungssanitäter",
+   "kurz": "Ruben",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_sophie",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Sophie la Vétérinaire",
+   "de": "Sophie, die Tierärztin",
+   "kurz": "Sophie",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_her_malik",
+   "unit": 3,
+   "team": "HER",
+   "art": "normal",
+   "titel": "Malik le Facteur",
+   "de": "Malik, der Pöstler",
+   "kurz": "Malik",
+   "rolle": "",
+   "bedingung": "",
+   "format": "hoch"
+  },
+  {
+   "id": "k3_fest_1",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 1",
+   "de": "Das grosse Fest 1",
+   "kurz": "Festival 1",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_2",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 2",
+   "de": "Das grosse Fest 2",
+   "kurz": "Festival 2",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_3",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 3",
+   "de": "Das grosse Fest 3",
+   "kurz": "Festival 3",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_4",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 4",
+   "de": "Das grosse Fest 4",
+   "kurz": "Festival 4",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_5",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 5",
+   "de": "Das grosse Fest 5",
+   "kurz": "Festival 5",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_6",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 6",
+   "de": "Das grosse Fest 6",
+   "kurz": "Festival 6",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_7",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 7",
+   "de": "Das grosse Fest 7",
+   "kurz": "Festival 7",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_8",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 8",
+   "de": "Das grosse Fest 8",
+   "kurz": "Festival 8",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
+  },
+  {
+   "id": "k3_fest_9",
+   "unit": 3,
+   "team": "FEST",
+   "art": "normal",
+   "titel": "Le grand festival 9",
+   "de": "Das grosse Fest 9",
+   "kurz": "Festival 9",
+   "rolle": "",
+   "bedingung": "",
+   "format": "quer"
   }
  ],
  "teams": [
@@ -3742,6 +5920,140 @@ window.DATEN = {
    "farben": [
     "#FFFFFF",
     "#CF142B"
+   ]
+  }
+ ],
+ "familien": [
+  {
+   "id": "MYS",
+   "titel": "Les Mystiques",
+   "de": "Die Mystischen",
+   "f1": "#3C0F73",
+   "f2": "#157D9A",
+   "dunkel": "#1E0840",
+   "wissen": [
+    "Le savais-tu ? La « reine de la nuit » est un cactus qui fleurit une seule nuit par an.",
+    "Wusstest du? Die «Königin der Nacht» ist ein Kaktus, der nur eine Nacht im Jahr blüht."
+   ]
+  },
+  {
+   "id": "LEG",
+   "titel": "Les Légendes",
+   "de": "Die Legenden",
+   "f1": "#9A6514",
+   "f2": "#E9B64A",
+   "dunkel": "#5A3A08",
+   "wissen": [
+    "Le savais-tu ? Le plus grand cactus du monde, le cardón, peut dépasser 19 mètres.",
+    "Wusstest du? Der grösste Kaktus der Welt, der Cardón, kann über 19 Meter hoch werden."
+   ]
+  },
+  {
+   "id": "SPO",
+   "titel": "Les Sportifs",
+   "de": "Die Sportlichen",
+   "f1": "#E8501F",
+   "f2": "#FF9F2E",
+   "dunkel": "#9A2D0B",
+   "wissen": [
+    "Le savais-tu ? Un saguaro peut vivre plus de 150 ans !",
+    "Wusstest du? Ein Saguaro kann über 150 Jahre alt werden."
+   ]
+  },
+  {
+   "id": "ROU",
+   "titel": "Les Rouleurs",
+   "de": "Die Roller",
+   "f1": "#0E8C8C",
+   "f2": "#2FD1C5",
+   "dunkel": "#08504F",
+   "wissen": [
+    "Le savais-tu ? Le cactus tonneau penche souvent vers le sud. On l'appelle aussi « cactus boussole ».",
+    "Wusstest du? Der Fasskaktus neigt sich oft nach Süden. Man nennt ihn auch «Kompass-Kaktus»."
+   ]
+  },
+  {
+   "id": "MUS",
+   "titel": "Les Musiciens",
+   "de": "Die Musikanten",
+   "f1": "#7B2FBF",
+   "f2": "#E255B5",
+   "dunkel": "#43176B",
+   "wissen": [
+    "Le savais-tu ? Les épines d'un cactus sont des feuilles transformées.",
+    "Wusstest du? Die Stacheln eines Kaktus sind umgewandelte Blätter."
+   ]
+  },
+  {
+   "id": "GOU",
+   "titel": "Les Gourmands",
+   "de": "Die Schleckmäuler",
+   "f1": "#D7263D",
+   "f2": "#FFB627",
+   "dunkel": "#7A1020",
+   "wissen": [
+    "Le savais-tu ? On peut manger les fruits du figuier de Barbarie, un cactus !",
+    "Wusstest du? Die Früchte des Feigenkaktus kann man essen."
+   ]
+  },
+  {
+   "id": "PEN",
+   "titel": "Les Penseurs",
+   "de": "Die Denker",
+   "f1": "#1F4FB8",
+   "f2": "#3FA9F5",
+   "dunkel": "#102C6A",
+   "wissen": [
+    "Le savais-tu ? Un grand saguaro peut stocker plusieurs centaines de litres d'eau.",
+    "Wusstest du? Ein grosser Saguaro kann mehrere hundert Liter Wasser speichern."
+   ]
+  },
+  {
+   "id": "VOY",
+   "titel": "Les Voyageurs",
+   "de": "Die Reisenden",
+   "f1": "#B8642A",
+   "f2": "#F2B05E",
+   "dunkel": "#6B3713",
+   "wissen": [
+    "Le savais-tu ? Les fleurs du saguaro s'ouvrent la nuit, et des chauves-souris viennent les visiter.",
+    "Wusstest du? Die Blüten des Saguaro öffnen sich in der Nacht, und Fledermäuse besuchen sie."
+   ]
+  },
+  {
+   "id": "NOU",
+   "titel": "Les Petits Nouveaux",
+   "de": "Die Kleinen Neuen",
+   "f1": "#3FA34D",
+   "f2": "#A8E06A",
+   "dunkel": "#1F5E28",
+   "wissen": [
+    "Le savais-tu ? Un saguaro grandit très lentement : à 10 ans, il mesure parfois seulement 4 cm.",
+    "Wusstest du? Ein Saguaro wächst sehr langsam: Mit 10 Jahren ist er manchmal erst 4 cm gross."
+   ]
+  },
+  {
+   "id": "HER",
+   "titel": "Les Héros",
+   "de": "Die Helden",
+   "f1": "#E0457B",
+   "f2": "#FFA0B4",
+   "dunkel": "#7D1A3E",
+   "wissen": [
+    "Le savais-tu ? Le pic de Gila, un oiseau, creuse son nid dans le saguaro.",
+    "Wusstest du? Der Gila-Specht, ein Vogel, baut sein Nest in den Saguaro."
+   ]
+  },
+  {
+   "id": "FEST",
+   "titel": "Le grand festival",
+   "de": "Das grosse Fest",
+   "f1": "#E8501F",
+   "f2": "#7B2FBF",
+   "dunkel": "#3A1450",
+   "wissen": [
+    "Le savais-tu ? Certains cactus vivent plus de 200 ans.",
+    "Wusstest du? Manche Kakteen werden über 200 Jahre alt."
    ]
   }
  ]

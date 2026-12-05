@@ -175,6 +175,7 @@ body[data-view="task"] .screen.task { display: flex; flex-direction: column; min
 .prompt-t { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; min-width: 0; }
 .k-test .prompt-t { align-items: center; text-align: center; }
 .fr { margin: 4px 0 0; font-family: var(--fr); font-weight: 700; font-size: clamp(30px, 5.6vw, 50px); line-height: 1.12; letter-spacing: .01em; overflow-wrap: anywhere; }
+.fr.lang { font-size: clamp(24px, 4.4vw, 40px); }
 .de { margin: 0; font-weight: 700; font-size: 20px; color: var(--ink-soft); }
 .de.big { font-size: clamp(22px, 4vw, 30px); color: var(--ink); font-weight: 800; }
 .snd { display: flex; gap: 10px; justify-content: center; }
@@ -990,3 +991,29 @@ body[data-view="buch"] .screen.buch {
   .heft-wo { min-width: 0; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .hblatt, .hslot.leer.ziel { animation: none !important; } }
+
+/* ================================================================ Montre-moi ! (Unité 3, seit 2026-12-05) */
+.mode.breit { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 14px; }
+.mode.breit .mode-ic { margin-bottom: 0; }
+.mode.breit .mode-t { min-width: 0; }
+.mode.breit .mode-s { margin-left: auto; text-align: right; }
+.screen.montre { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100dvh; }
+.screen.montre .bar { align-self: stretch; }
+.mt-auftrag { display: flex; align-items: center; gap: 12px; margin: 4px var(--gut) 0; }
+.mt-auftrag p { margin: 0; font-size: clamp(21px, 5.6vw, 30px); font-weight: 900; line-height: 1.15; }
+.mt-tipp { margin: 6px var(--gut) 8px; min-height: 2.6em; max-width: 34em; text-align: center; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+.mt-leo { position: relative; width: min(92vw, calc((100vh - 260px) * 888 / 1013), 470px); width: min(92vw, calc((100dvh - 260px) * 888 / 1013), 470px);
+  aspect-ratio: 888 / 1013; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mt-leo img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.mt-zonen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-zonen line { stroke-linecap: round; fill: none; }
+.mt-zonen .ok { stroke: rgba(70, 200, 90, .55); }
+.mt-zonen .falsch { stroke: rgba(240, 80, 60, .45); }
+.mt-zonen .loesung { stroke: rgba(255, 196, 30, .7); animation: mtPuls .8s ease-in-out infinite alternate; }
+@keyframes mtPuls { from { opacity: .4; } to { opacity: 1; } }
+.mt-fleck { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 3px solid #fff;
+  background: rgba(30, 156, 180, .55); box-shadow: 0 1px 5px rgba(0, 0, 0, .3); pointer-events: none; animation: mtFleck .9s ease-out forwards; }
+.mt-fleck.falsch { background: rgba(240, 80, 60, .65); }
+@keyframes mtFleck { 0% { transform: scale(.4); } 30% { transform: scale(1); } 100% { transform: scale(1); opacity: 0; } }
+.mt-fuss { display: flex; justify-content: center; width: 100%; min-height: 76px; padding: 10px var(--gut) max(10px, env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { .mt-zonen .loesung, .mt-fleck { animation: none; } }
