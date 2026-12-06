@@ -771,7 +771,7 @@ const MODES = [
   { k: 'schreiben', t: 'Schreiben', s: 'Richtig schreiben', ic: 'pencil' },
   { k: 'memory', t: 'Memory', s: 'Bild und Wort finden', ic: 'memory' },
   { k: 'test', t: 'Wörtlitest', s: 'Wie in der Schule', ic: 'test' },
-  { k: 'montre', t: 'Montre-moi !', s: () => `Körperteile bei ${F.name} zeigen`, ic: 'koerper', breit: true, nur: () => montreTeile().length > 0 },
+  { k: 'montre', t: 'Montre-moi\u00a0!', s: () => `Körperteile bei ${F.name} zeigen`, ic: 'koerper', breit: true, nur: () => montreTeile().length > 0 },
 ];
 function sessionPreview() {
   const tasks = L.buildSession(words(), S, { length: S.settings.length, hilfe: S.settings.hilfe, round: S.round + 1 });
@@ -1330,10 +1330,10 @@ const MONTRE_FR = { jambe: ['la jambe', 1], bras: ['le bras', 0], pied: ['le pie
 const MONTRE_ZONEN = {
   front: [[47.1, 14.9, 52.9, 14.9, 4.9]], joue_d: [[35.6, 24.4, 35.6, 24.4, 5.2]], joue_g: [[64.4, 24.4, 64.4, 24.4, 5.2]],
   poitrine: [[50.0, 37.0, 50.0, 42.7, 6.9]], bras_d: [[39.9, 34.2, 23.3, 41.8, 4.3]], bras_g: [[60.1, 34.2, 76.7, 41.8, 4.3]],
-  main_d: [[14.0, 42.1, 7.5, 41.4, 8.9]], main_g: [[86.0, 42.1, 92.5, 41.4, 8.9]],
-  cuisse_d: [[45.0, 56.6, 42.1, 71.8, 5.8]], cuisse_g: [[55.0, 56.6, 57.9, 71.8, 5.8]],
-  jambe_d: [[45.0, 56.6, 38.8, 83.1, 5.8]], jambe_g: [[55.0, 56.6, 61.2, 83.1, 5.8]],
-  pied_d: [[27.7, 90.1, 38.5, 89.5, 6.6]], pied_g: [[61.5, 89.5, 72.3, 90.1, 6.6]],
+  main_d: [[12.1, 43.5, 12.1, 43.5, 10.6]], main_g: [[87.6, 43.5, 87.6, 43.5, 10.6]],
+  cuisse_d: [[44.0, 56.0, 39.8, 71.5, 5.4]], cuisse_g: [[56.0, 56.0, 60.2, 71.5, 5.4]],
+  jambe_d: [[44.0, 56.0, 37.0, 83.0, 5.2]], jambe_g: [[56.0, 56.0, 63.0, 83.0, 5.2]],
+  pied_d: [[30.1, 93.4, 35.3, 89.9, 8.6]], pied_g: [[64.5, 89.9, 69.9, 93.4, 8.6]],
 };
 const MONTRE_SEITENWORT = { g: 'u3_gauche', d: 'u3_droit' };
 const MONTRE_HOCH = 1013 / 888;                                     // Höhe : Breite des Bildes
@@ -1348,7 +1348,7 @@ const montreLinie = a => FP(`montre_${montreZone(a)}`);
 function montreText(a) {
   const [t, w] = MONTRE_FR[a.p];
   const seite = MONTRE_FR[a.p].length > 1 ? ` ${a.s === 'g' ? 'gauche' : w ? 'droite' : 'droit'}` : '';
-  return `Montre-moi ${t}${seite} !`;
+  return `Montre-moi ${t}${seite}\u00a0!`;
 }
 function startMontre() {
   const teile = montreTeile();
@@ -1370,13 +1370,16 @@ function startMontre() {
 }
 function montreHTML() {
   return `<div class="screen montre">
-    <header class="bar"><button class="icon-btn" data-act="quit" aria-label="Beenden">${ICON.close}</button><h1 class="bar-title" lang="fr">Montre-moi !</h1>
+    <header class="bar"><button class="icon-btn" data-act="quit" aria-label="Beenden">${ICON.close}</button><h1 class="bar-title" lang="fr">Montre-moi&nbsp;!</h1>
       <span class="count" id="mt-zahl"></span></header>
     <div class="mt-auftrag"><button class="snd-btn" data-act="mt-nochmal" aria-label="Nochmals hören">${ICON.speaker}</button><p lang="fr" id="mt-text"></p></div>
     <p class="mt-tipp" id="mt-tipp">Tippe bei ${F.name} an, was er sagt.</p>
     <div class="mt-leo" data-act="mt-tipp" role="button" aria-label="${F.name} von vorne – tippe den Körperteil an">
       <img src="${img(FP('montre'))}" alt="" draggable="false">
-      <svg class="mt-zonen" viewBox="0 0 100 ${(100 * MONTRE_HOCH).toFixed(2)}" aria-hidden="true"></svg></div>
+      <svg class="mt-zonen mt-fuell" viewBox="0 0 100 ${(100 * MONTRE_HOCH).toFixed(2)}" aria-hidden="true"><defs><filter id="mt-weich" filterUnits="userSpaceOnUse"
+        x="-15" y="-15" width="130" height="${(100 * MONTRE_HOCH + 30).toFixed(2)}"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="mt-rand" filterUnits="userSpaceOnUse"
+        x="-15" y="-15" width="130" height="${(100 * MONTRE_HOCH + 30).toFixed(2)}"><feGaussianBlur stdDeviation=".55"/></filter></defs><g class="mt-z"></g></svg>
+      <svg class="mt-zonen mt-ring" viewBox="0 0 100 ${(100 * MONTRE_HOCH).toFixed(2)}" aria-hidden="true"><g class="mt-r"></g></svg></div>
     <div class="mt-fuss" id="mt-fuss"></div>
   </div>`;
 }
@@ -1386,7 +1389,7 @@ function montreZeigen() {
   document.getElementById('mt-zahl').textContent = `${Q.i + 1}/${Q.list.length}`;
   document.getElementById('mt-text').textContent = montreText(a);
   document.getElementById('mt-fuss').innerHTML = '';
-  document.querySelector('.mt-zonen').innerHTML = '';
+  for (const g of document.querySelectorAll('.mt-zonen .mt-z, .mt-zonen .mt-r')) g.innerHTML = '';
   montreGroesse();
 }
 /* Léo so gross, dass Auftrag, Tipp und «Weiter» darunter noch Platz haben (auch wenn der Auftrag zwei Zeilen braucht) */
@@ -1398,16 +1401,20 @@ function montreGroesse() {
   for (const k of s.children) {
     if (k === l) continue;
     const cs = getComputedStyle(k), h = k.getBoundingClientRect().height;
-    rest += (k.id === 'mt-fuss' ? Math.max(h, parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 72) : h) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+    rest += (k.id === 'mt-fuss' ? Math.max(h, parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 84) : h) + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
   }
-  const breit = Math.floor((innerHeight - rest - 6) * 888 / 1013);
+  const breit = Math.floor((innerHeight - rest - 16) * 888 / 1013);
   if (breit < l.getBoundingClientRect().width) l.style.width = `${Math.max(180, breit)}px`;
 }
-/* Zone zeichnen (SVG-Kapsel): cls = ok | falsch | loesung */
+/* Zone zeichnen: Kapsel als aufhellende Füllung (screen) und darüber ein weicher Ring; cls = ok | falsch | loesung */
 function montreZeichnen(zone, cls) {
-  const svg = document.querySelector('.mt-zonen');
-  if (!svg) return;
-  svg.insertAdjacentHTML('beforeend', MONTRE_ZONEN[zone].map(([x1, y1, x2, y2, r]) => `<line class="${cls}" x1="${x1}" y1="${(y1 * MONTRE_HOCH).toFixed(2)}" x2="${x2}" y2="${(y2 * MONTRE_HOCH).toFixed(2)}" stroke-width="${2 * r}"/>`).join(''));
+  const fuell = document.querySelector('.mt-zonen .mt-z'), ring = document.querySelector('.mt-zonen .mt-r');
+  if (!fuell || !ring) return;
+  for (const [x1, y1r, x2, y2r, r] of MONTRE_ZONEN[zone]) {
+    const y1 = y1r * MONTRE_HOCH, y2 = y2r * MONTRE_HOCH, l = Math.hypot(x2 - x1, y2 - y1), w = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    fuell.insertAdjacentHTML('beforeend', `<line class="${cls}" x1="${x1}" y1="${y1.toFixed(2)}" x2="${x2}" y2="${y2.toFixed(2)}" stroke-width="${2 * r}"/>`);
+    ring.insertAdjacentHTML('beforeend', `<rect class="${cls}" x="${-r}" y="${-r}" width="${(l + 2 * r).toFixed(2)}" height="${2 * r}" rx="${r}" transform="translate(${x1} ${y1.toFixed(2)}) rotate(${w.toFixed(1)})"/>`);
+  }
 }
 function montreTreffer(zone, px, py, W, H) {
   return MONTRE_ZONEN[zone].some(([x1, y1, x2, y2, r]) => {
@@ -1459,7 +1466,7 @@ function montreTipp(cx, cy) {
   montreLernen(a, Q.teilFalsch ? 'wrong' : 'second', Q.seiteFalsch ? 'wrong' : 'second');   // nur die Seite verwechselt: Teil gekannt
   save();
   Q.warten = true;
-  tipp.textContent = `Da ist es: ${montreText(a).replace('Montre-moi ', '').replace(' !', '')}.`;
+  tipp.textContent = `Da ist es: ${montreText(a).replace('Montre-moi ', '').replace(/\s!$/, '')}.`;
   Sound.say([...(voiceOn() ? [FP('loesung'), { pause: 150 }] : []), montreLinie(a)]);
   document.getElementById('mt-fuss').innerHTML = `<button class="btn primary big" data-act="mt-weiter" id="next-btn"><span><b>Weiter</b></span>${ICON.next}</button>`;
 }
@@ -1492,7 +1499,7 @@ function montreFertig() {
   leo(n === alle ? FP('perfekt') : line.fertig());
   setTimeout(() => {
     if (!Q || !Q.montre) return;
-    openSheet('mt-fertig', `<div class="sheet-head"><h2>${n === alle ? 'Alles auf Anhieb richtig!' : n >= 7 ? 'Super gemacht!' : 'Geschafft!'}</h2></div><div class="sheet-body center">
+    openSheet('mt-fertig', `<div class="sheet-head center"><h2>${n === alle ? 'Alles auf Anhieb richtig!' : n >= 7 ? 'Super gemacht!' : 'Geschafft!'}</h2></div><div class="sheet-body center">
       ${got.packs.length ? packsGotHTML(got.packs) : `<img class="sheet-leo" src="${img(FP('jubel'))}" alt="">`}<p class="confirm-text"><b>${n}</b> von ${alle} auf Anhieb richtig gezeigt.</p>
       <div class="confirm-actions"><button class="btn" data-act="home">Übersicht</button><button class="btn primary" data-act="mode" data-mode="montre">${ICON.again}<span>Nochmal</span></button></div></div>`);
     if (got.packs.length) celebrate(got);
@@ -1506,7 +1513,7 @@ const albumPage = () => (albumN && UNIT[albumN] && UNIT[albumN].aktiv ? albumN :
 const PAGE_NAME = n => (isKaktus(n) ? 'Cactus Rigolos' : isPanini(n) ? 'Coupe du monde' : 'Léo');
 const albumTabsHTML = n => (ACTIVE.length > 1 ? `<div class="seg album-seg" role="radiogroup" aria-label="Albumseite">${ACTIVE.map(x => {
     const dot = x.n !== n && (S.neu.some(id => STICKER[id].unit === x.n) || (isPanini(x.n) && packsPending(x.n) > 0));
-    return `<button role="radio" aria-checked="${x.n === n}" data-act="album-page" data-v="${x.n}">${x.titel} · ${PAGE_NAME(x.n)}${dot ? ' <i class="dot"></i>' : ''}</button>`;
+    return `<button role="radio" aria-checked="${x.n === n}" data-act="album-page" data-v="${x.n}">${x.titel}<span class="as-name"> · ${PAGE_NAME(x.n)}</span>${dot ? ' <i class="dot"></i>' : ''}</button>`;
   }).join('')}</div>` : '');
 function albumHTML() {
   const n = albumPage(), page = unitStickers(n), have = new Set(S.stickers), tabs = albumTabsHTML(n);
@@ -1536,7 +1543,7 @@ function leoPageHTML(n) {
 }
 /* Panini-Seite: wie ein echtes Album – je Mannschaft ein Feld in ihren Farben, leere Plätze mit Nummer und Aufschrift */
 const RAR_LABEL = { normal: '', glitzer: '★', gold: '★★', diamant: '★★★', selten: '★', legendaer: '★★', mystisch: '★★★' };
-const RAR_TAG = { glitzer: '★ Glitzer', gold: '★★ Gold', diamant: '★★★ Diamant', selten: '★ Selten', legendaer: '★★ Legendär', mystisch: '★★★ Mystisch' };
+const RAR_TAG = { glitzer: '★\u00a0Glitzer', gold: '★★\u00a0Gold', diamant: '★★★\u00a0Diamant', selten: '★\u00a0Selten', legendaer: '★★\u00a0Legendär', mystisch: '★★★\u00a0Mystisch' };
 const RAR_TEXT = { glitzer: '★ Glitzer: selten', gold: '★★ Gold: super selten', diamant: '★★★ Diamant: ultra selten', selten: '★ Selten', legendaer: '★★ Legendär: super selten', mystisch: '★★★ Mystisch: ultra selten' };
 const DIAMANT_FARBEN = '--t1:#2B3F9E;--t2:#8FDCFF';                 // Band der Diamant-Karten (seit 2026-11-15; ihr Feld kommt zuoberst, Nr. 1–4)
 function paniniPageHTML(n) {

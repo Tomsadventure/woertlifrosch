@@ -353,6 +353,7 @@ body[data-view="task"] .screen.task[data-kind="hoeren"] { height: 100vh; height:
 .stk-sheet .stk-wrap.big { width: min(320px, 70vw); }
 .stk-sheet .snd-btn { margin-top: 4px; }
 .album-seg { margin: 4px 0 12px; background: var(--card); box-shadow: var(--lift-sm); }
+@media (max-width: 359px) { .album-seg .as-name { display: none; } }   /* kleines iPhone: «Unité 3» genügt, das Album bekommt die Höhe */
 .album-seg .dot { display: inline-block; width: 9px; height: 9px; margin-left: 2px; border-radius: 50%; background: var(--berry); vertical-align: middle; }
 .next-stk.has-pack { background: var(--sun-soft); box-shadow: inset 0 0 0 3px var(--sun); animation: packPulse 1.8s ease-in-out infinite; }
 
@@ -551,6 +552,7 @@ body[data-view="task"] .screen.task[data-kind="hoeren"] { height: 100vh; height:
 }
 .sheet-head { display: flex; align-items: center; gap: 12px; padding: 12px 0 6px; position: sticky; top: 0; background: var(--bg); z-index: 1; }
 .sheet-head h2 { margin: 0; font-size: 24px; font-weight: 800; flex: 1; }
+.sheet-head.center h2 { text-align: center; }   /* Ergebnis-Blatt ohne Schliessen-Knopf: Titel mittig wie der Rest */
 .sheet-body.center { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .sheet-leo { width: 150px; }
 .set-group { margin: 14px 0 20px; }
@@ -1002,15 +1004,20 @@ body[data-view="buch"] .screen.buch {
 .mt-auftrag { display: flex; align-items: center; gap: 12px; margin: 4px var(--gut) 0; }
 .mt-auftrag p { margin: 0; font-size: clamp(21px, 5.6vw, 30px); font-weight: 900; line-height: 1.15; }
 .mt-tipp { margin: 6px var(--gut) 8px; min-height: 2.6em; max-width: 34em; text-align: center; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
-.mt-leo { position: relative; width: min(92vw, calc((100vh - 260px) * 888 / 1013), 470px); width: min(92vw, calc((100dvh - 260px) * 888 / 1013), 470px);
+.mt-leo { position: relative; isolation: isolate; width: min(92vw, calc((100vh - 260px) * 888 / 1013), 470px); width: min(92vw, calc((100dvh - 260px) * 888 / 1013), 470px);
   aspect-ratio: 888 / 1013; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .mt-leo img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-select: none; user-select: none; }
-.mt-zonen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.mt-zonen line { stroke-linecap: round; fill: none; }
-.mt-zonen .ok { stroke: rgba(70, 200, 90, .55); }
-.mt-zonen .falsch { stroke: rgba(240, 80, 60, .45); }
-.mt-zonen .loesung { stroke: rgba(255, 196, 30, .7); animation: mtPuls .8s ease-in-out infinite alternate; }
-@keyframes mtPuls { from { opacity: .4; } to { opacity: 1; } }
+.mt-zonen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }   /* Lösung an der Hand am Bildrand nicht abschneiden */
+.mt-fuell { mix-blend-mode: screen; }   /* Füllung hellt auf statt zu decken (Gelb auf der blauen Hose wurde grau) */
+.mt-ring rect { fill: none; stroke-width: 1.5; filter: url(#mt-rand); }   /* weicher Ring in voller Farbe, auf jeder Farbe gut zu sehen */
+.mt-zonen line { stroke-linecap: round; fill: none; filter: url(#mt-weich); }   /* weicher Rand statt harter Fleck */
+.mt-zonen .ok { stroke: rgba(70, 200, 90, .45); }
+.mt-zonen .falsch { stroke: rgba(240, 80, 60, .4); }
+.mt-zonen .loesung { stroke: rgba(255, 200, 40, .38); animation: mtPuls .8s ease-in-out infinite alternate; }
+.mt-ring .ok { stroke: #3DBE55; } .mt-ring .falsch { stroke: #EE5A3C; } .mt-ring .loesung { stroke: #FFB81C; }
+.screen.montre .bar-title { white-space: nowrap; }   /* «Montre-moi !» nie umbrechen (iPhone SE: «!» bzw. «moi !» allein) */
+@media (max-width: 359px) { .screen.montre .bar-title { font-size: 22px; } }
+@keyframes mtPuls { from { opacity: .5; } to { opacity: 1; } }
 .mt-fleck { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 3px solid #fff;
   background: rgba(30, 156, 180, .55); box-shadow: 0 1px 5px rgba(0, 0, 0, .3); pointer-events: none; animation: mtFleck .9s ease-out forwards; }
 .mt-fleck.falsch { background: rgba(240, 80, 60, .65); }

@@ -238,8 +238,9 @@ function packOeffnen(n) {
       <div class="kx-teil kx-koerper">${packFace()}</div><div class="kx-teil kx-streifen">${packFace()}</div>
       <div class="kx-risslicht"></div><div class="kx-licht"></div><div class="kx-finger"></div>
     </div></div>
-    ${ids.map((id, i) => `<div class="ks3" data-i="${i}" style="visibility:hidden"><div class="dreh">${RUECK}<div class="seite vorn">${kcHTML(id)}</div></div>
-      <span class="ks3-tag ${KP.neu[i] ? 'neu' : 'dop'}">${KP.neu[i] ? 'Neu' : 'Doppelt'}</span></div>`).join('')}
+    ${ids.map((id, i) => `<div class="ks3${A.karte(id).format === 'quer' ? ' quer' : ''}" data-i="${i}" style="visibility:hidden"><div class="dreh">${RUECK}<div class="seite vorn">${kcHTML(id)}</div></div>
+      <span class="ks3-tag ${KP.neu[i] ? 'neu' : 'dop'}">${KP.neu[i] ? 'Neu' : 'Doppelt'}</span>${A.karte(id).format === 'quer'
+        ? `<span class="ks3-titel"><b>${A.nr(id)}</b> <span lang="fr">${esc(A.karte(id).titel)}</span></span>` : ''}</div>`).join('')}
     <p class="kx-name"></p><div class="kx-tags"></div>
     <div class="kx-ende"><p></p><div class="reihe"></div></div>
     <p class="kx-hint">Zieh mit dem Finger über den oberen Rand – oder tippe aufs Päckchen</p>
@@ -404,7 +405,9 @@ async function aufdecken() {
   await sleep(art === 'normal' ? 320 : 560); if (KP !== kp) return;
   el.classList.add('gross', art);
   el.style.transition = 'transform .45s cubic-bezier(.3,1.4,.4,1)';
-  setze(el, m.W / 2, m.H * MITTE - (art === 'mystisch' ? 18 : 0), 1.08);
+  const quer = el.classList.contains('quer');               // Querformat: nach dem Umdrehen in die Waagrechte kippen
+  if (quer) kp.el.karten.slice(i + 1).forEach(k => { k.style.transition = 'opacity .25s'; k.style.opacity = 0; });   // der hohe Stapel schaute oben und unten hervor
+  setze(el, m.W / 2, m.H * MITTE - (art === 'mystisch' ? 18 : 0), 1.08, quer ? -90 : 0);
   const cy = m.H * MITTE;
   if (art === 'normal') FX.funken(m.W / 2, cy, 'weiss', 14, .7);
   if (art === 'selten') { Ton.play('selten'); FX.funken(m.W / 2, cy, 'selten', 50, 1.2); }
@@ -412,27 +415,56 @@ async function aufdecken() {
   if (art === 'mystisch') { Ton.play('mystisch'); FX.funken(m.W / 2, cy, 'myst', 90, 1.5); FX.nebel(m.W / 2, cy, 14, m.kw); }
   const lines = kp.neu[i] && LINIE[art] && A.voiceOn() ? [A.fp(LINIE[art]), { pause: 150 }] : [];
   A.say(lines.concat([id]));
-  const kmitte = cy - (art === 'mystisch' ? 18 : 0), unten = kmitte + m.kh * 1.08 / 2;
+  const kmitte = cy - (art === 'mystisch' ? 18 : 0), halb = (quer ? m.kw : m.kh) * 1.08 / 2, unten = kmitte + halb;
   kp.el.name.innerHTML = `<span lang="fr">${esc(s.titel)}</span><small>${esc(s.de)}</small>`;
-  kp.el.name.style.top = Math.max(8, kmitte - m.kh * 1.08 / 2 - 76) + 'px'; kp.el.name.classList.add('an');
+  kp.el.name.style.top = Math.max(8, kmitte - halb - 76) + 'px'; kp.el.name.classList.add('an');
   kp.el.tags.innerHTML = `<em class="${kp.neu[i] ? 'neu' : 'dop'}">${kp.neu[i] ? 'Neu!' : 'Doppelt'}</em>${art !== 'normal' ? `<em class="${art}">${ART[art].tag} ${ART[art].name}</em>` : ''}`;
   kp.el.tags.style.top = (unten + 16) + 'px'; kp.el.tags.classList.add('an');
   await sleep(450); if (KP !== kp) return;
   kp.offen = true; kp.busy = false;
 }
 /* Grösse so, dass alle n Karten nebeneinander Platz haben; da = wie viele schon unten liegen (die Reihe wächst aus der Mitte) */
-function fanLage(i, n, m, fertig, da = n) {
-  const passt = (m.W - 32 - (n - 1) * 12) / (n * m.kw);
-  if (fertig) {                                   // zum Schluss: Fächer mitten im freien Raum zwischen Titel und Knöpfen
-    // die äussersten Karten sind gedreht und brauchen mehr Breite (Browser-Test 2026-12-05: iPad hoch ragten sie hinaus)
-    const th = (n - 1) / 2 * 5 * Math.PI / 180, rand = m.kw * Math.cos(th) + m.kh * Math.sin(th);
-    const passtF = (m.W - 32 - (n - 1) * 12) / ((n - 1) * m.kw + rand);
-    const s = Math.min(.62, passtF), gap = m.kw * s + 12, x = m.W / 2 + (i - (n - 1) / 2) * gap;
-    const y = (56 + m.H - 140) / 2 - 18;          // Karten samt «Neu»-Schild darunter in die Mitte
-    return [x, y + Math.abs(i - (n - 1) / 2) * 10, s, (i - (n - 1) / 2) * 5];
-  }
-  const s = Math.min(.3, passt), gap = m.kw * s + 12;
+/* Reihe unten beim Aufdecken: Grösse so, dass alle n Karten nebeneinander Platz haben; da = wie viele schon liegen (wächst aus der Mitte) */
+function fanLage(i, n, m, da = n) {
+  const s = Math.min(.3, (m.W - 32 - (n - 1) * 12) / (n * m.kw)), gap = m.kw * s + 12;
   return [m.W / 2 + (i - (da - 1) / 2) * gap, m.H - m.kh * s / 2 - 46, s, 0];
+}
+/* Querformat liegt in der Reihe waagrecht: so breit wie eine hohe Karte, unten bündig */
+function kartenLage(i, n, m, da) {
+  const [x, y, s, r] = fanLage(i, n, m, da);
+  if (!KP.el.karten[i].classList.contains('quer')) return [x, y, s, r];
+  return [x, y + (m.kh - m.kw * 2 / 3) / 2 * s, s * 2 / 3, r - 90];
+}
+/* Schluss-Fächer mitten im freien Raum zwischen Titel und Text/Knöpfen; je Karte [x, y, Grösse, Drehung, Schild-Faktor].
+   Eine Reihe, wenn die Karten dort mindestens 120 px breit werden; sonst zwei (oben 3, unten 2), wenn sie dort deutlich grösser
+   werden (Handy, iPad hoch). Liegende Karten (Querformat) kommen bei zwei Reihen bevorzugt nach unten, wo eine Lücke frei ist,
+   und dürfen bis 1.5-mal so breit werden wie eine hohe – sonst bricht ihr Name auf dem kleinen iPhone in drei Zeilen. */
+function faecher(m) {
+  const n = KP.ids.length, q = KP.el.karten.map(k => k.classList.contains('quer'));
+  const unten = m.ende || m.H - 140, frei = unten - 56, zeile = m.kh + 62;      // Karte + «Neu»-Schild (vor dem Verkleinern)
+  const rand = (z, grad) => { const t = (z - 1) / 2 * grad * Math.PI / 180; return m.kw * Math.cos(t) + m.kh * Math.sin(t); };
+  // die äussersten Karten sind gedreht und brauchen mehr Breite (Browser-Test 2026-12-05: iPad hoch ragten sie hinaus)
+  const s1 = Math.min(.62, (m.W - 32 - (n - 1) * 12) / ((n - 1) * m.kw + rand(n, 5)));
+  const k = Math.ceil(n / 2);
+  const s2 = Math.min(.62, (m.W - 32 - (k - 1) * 12) / ((k - 1) * m.kw + rand(k, 3)), (frei - 40) / (2 * zeile));
+  const eine = n < 4 || (s1 * m.kw >= 120 && s2 < s1 * 1.15);
+  const alle = [...Array(n).keys()], ord = [...alle].sort((a, b) => q[a] - q[b] || a - b);
+  const reihen = eine ? [alle] : [ord.slice(0, k).sort((a, b) => a - b), ord.slice(k).sort((a, b) => a - b)];
+  const s = eine ? s1 : s2, grad = eine ? 5 : 3, kw = m.kw * s, kh = m.kh * s, hz = zeile * s + 14, lage = [];
+  reihen.forEach((ids, r) => {
+    const nr = ids.length, mitte = (nr - 1) / 2, nq = ids.filter(i => q[i]).length;
+    const platz = m.W - 56 - (nr - 1) * 12 - (rand(nr, grad) - m.kw) * s - nr * kw;   // liegende Karten nicht bis an den Rand
+    const f = nq ? Math.min(1.5, 1 + Math.max(0, platz) / (nq * kw)) : 1;
+    const breit = ids.map(i => q[i] ? kw * f : kw);
+    let x = m.W / 2 - (breit.reduce((a, b) => a + b, 0) + (nr - 1) * 12) / 2;
+    const yr = eine ? (56 + unten) / 2 - 18 : 56 + (frei - 2 * hz) / 2 + kh / 2 + r * hz;   // Mitte einer hohen Karte
+    ids.forEach((i, j) => {
+      const w = breit[j], cx = x + w / 2, d = j - mitte, y = yr + Math.abs(d) * (eine ? 10 : 6);
+      x += w + 12;
+      lage[i] = q[i] ? [cx, y + (kh - w * 2 / 3) / 2, s * f * 2 / 3, d * grad - 90, 1.5 / f] : [cx, y, s, d * grad, 1];
+    });
+  });
+  return lage;
 }
 async function weglegen() {
   const kp = KP, i = kp.idx, el = kp.el.karten[i], m = masse(), n = kp.ids.length;
@@ -440,9 +472,10 @@ async function weglegen() {
   kp.el.name.classList.remove('an'); kp.el.tags.classList.remove('an');
   kp.el.st.classList.remove('dunkel'); kp.el.strahlen.classList.remove('an');
   el.classList.remove('gross');
+  kp.el.karten.slice(i + 1).forEach(k => { k.style.opacity = ''; });
   el.style.transition = 'transform .5s cubic-bezier(.3,.7,.2,1)'; el.style.zIndex = 40 + i;
-  setze(el, ...fanLage(i, n, m, false, i + 1));
-  kp.el.karten.slice(0, i).forEach((k, j) => { k.style.transition = 'transform .4s cubic-bezier(.3,.7,.2,1)'; setze(k, ...fanLage(j, n, m, false, i + 1)); });
+  setze(el, ...kartenLage(i, n, m, i + 1));
+  kp.el.karten.slice(0, i).forEach((k, j) => { k.style.transition = 'transform .4s cubic-bezier(.3,.7,.2,1)'; setze(k, ...kartenLage(j, n, m, i + 1)); });
   el.classList.add('imfan');
   Ton.play('wusch', .5);
   kp.idx++;
@@ -450,20 +483,25 @@ async function weglegen() {
   if (kp.idx < n) { kp.busy = false; return; }
   kp.phase = 'ende';
   kp.el.st.classList.add('fertig');
-  const s = fanLage(0, n, m, true)[2];
-  if (s * m.kw * .074 >= 11) kp.el.st.classList.add('fanschrift');   // Namen nur zeigen, wenn sie mindestens 11 px hoch sind
-  kp.el.karten.forEach((k, j) => { k.style.transition = 'transform .7s cubic-bezier(.3,.8,.25,1)'; setze(k, ...fanLage(j, n, m, true)); });
+  kp.el.st.classList.add('fanschrift');           // Namen und Nummern: Schrift gegen das Verkleinern gerechnet, mindestens 11.5 px
+  endeZeigen(true); m.ende = kp.el.ende.offsetTop - 12;   // Text und Knöpfe schon einsetzen: ihre Höhe begrenzt den Fächer
+  const lage = faecher(m);
+  kp.el.karten.forEach((k, j) => {
+    const l = lage[j];
+    k.style.setProperty('--fan', l[2].toFixed(3)); k.style.setProperty('--tag', l[4].toFixed(3));
+    k.style.transition = 'transform .7s cubic-bezier(.3,.8,.25,1)'; setze(k, ...l);
+  });
   Ton.play('wusch', .7);
   await sleep(500); if (KP !== kp) return;
   endeZeigen();
   kp.busy = false;
 }
-function endeZeigen() {
+function endeZeigen(nurFuellen) {
   const kp = KP, n = kp.ids.length, neu = kp.neu.filter(Boolean).length, mehr = A.packsPending(kp.n);
   kp.el.ende.querySelector('p').textContent = `${n} Karten · ${neu} neu${n - neu ? ` · ${n - neu} doppelt` : ''}`;
   kp.el.ende.querySelector('.reihe').innerHTML = `<button class="btn gold" data-act="ka-pack-album">${neu ? 'Einkleben' : 'Zum Album'}</button>
     ${mehr ? `<button class="btn" data-act="ka-pack-noch">Nächstes Päckchen (${mehr})</button>` : ''}`;
-  kp.el.ende.classList.add('an');
+  if (!nurFuellen) kp.el.ende.classList.add('an');
 }
 /* Leertaste / Enter im Päckchen */
 function packTaste() {
@@ -543,8 +581,8 @@ function seiteHTML(P, k, einzeln) {
     const S = A.S();
     return `<section class="${cls}" style="--f1:#1F5E5B;--f2:#2FB3A6;--fd:#0B3B38"><div class="ka-band"><div class="ka-bt"><b>Checkliste</b><span>Alle ${A.karten(KA.n).length} Sticker</span></div></div>
       <div class="ka-liste">${A.karten(KA.n).map(s => { const drin = S.klebt.includes(s.id), da = !drin && S.stickers.includes(s.id), k = S.dup[s.id] || 0;
-        return `<button class="kl ${drin ? 'drin' : da ? 'da' : ''} ${s.art}" data-act="ka-zu" data-id="${s.id}" aria-label="Nummer ${A.nr(s.id)}${drin ? ', eingeklebt' : da ? ', in der Ablage' : ''}"><b>${A.nr(s.id)}</b>${drin ? '<i>✓</i>' : da ? '<i>●</i>' : ''}${k ? `<u>×${k}</u>` : ''}</button>`; }).join('')}</div>
-      <p class="kl-legende"><span><i>✓</i> eingeklebt</span><span><i class="da">●</i> in der Ablage</span><span><u>×2</u> Doppelte</span></p></section>`;
+        return `<button class="kl ${drin ? 'drin' : da ? 'da' : ''} ${k ? 'dup' : ''} ${A.nr(s.id) > 99 ? 'n3' : ''} ${s.art}" data-act="ka-zu" data-id="${s.id}" aria-label="Nummer ${A.nr(s.id)}${drin ? ', eingeklebt' : da ? ', in der Ablage' : ''}"><b>${A.nr(s.id)}</b>${drin ? '<i>✓</i>' : da ? '<i>●</i>' : ''}${k ? `<u>+${k}</u>` : ''}</button>`; }).join('')}</div>
+      <p class="kl-legende"><span><i>✓</i> eingeklebt</span><span><i class="da">●</i> in der Ablage</span><span><u>+2</u> Doppelte</span></p></section>`;
   }
   // Fest: 9 Puzzleteile (3 × 3) ergeben zusammen ein grosses Bild
   return `<section class="${cls}" style="--f1:${p.f.f1};--f2:${p.f.f2};--fd:${p.f.dunkel}"><div class="ka-band"><span lang="fr"><b>${esc(p.f.titel)}</b></span><i>${p.ids.filter(geklebt).length}/${p.ids.length}</i></div>
@@ -572,7 +610,7 @@ function groesse() {
   if (!ka || !b) return;
   const r = b.getBoundingClientRect(), d = doppel() && KA.p !== 0 ? 2 : 1;
   const breit = (r.width - (doppel() ? 130 : 24)) / (doppel() ? 2 : 1), hoch = (r.height - 8) * .75;
-  const pw = Math.max(200, Math.floor(Math.min(breit, hoch)));
+  const pw = Math.max(150, Math.floor(Math.min(breit, hoch)));   // nie grösser als die Bühne (iPhone SE: sonst über Marken und Ablage)
   ka.style.setProperty('--pw', pw + 'px');
   ka.classList.toggle('doppel', doppel());
   ka.classList.toggle('zwei', d === 2);
@@ -591,6 +629,8 @@ function albumZeigen(neu) {
   KA.richtung = 0;
   ablageZeigen();
   groesse();                                       // nochmals: die Ablage (Päckchen-Knopf) macht die Bühne kleiner
+  namenEinpassen(buch);
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => namenEinpassen());
   const zahl = document.getElementById('ka-zahl'); if (zahl) zahl.textContent = `${zahlGeklebt()}/${A.karten(KA.n).length}`;
   ka.querySelectorAll('[data-act="ka-blatt"]').forEach(b => { b.disabled = +b.dataset.d < 0 ? KA.p === 0 : s[s.length - 1] == null || s[s.length - 1] >= P.length - 1; });
   ka.querySelectorAll('.ka-marken .km').forEach(b => b.classList.toggle('on', s.includes(+b.dataset.p)));
@@ -605,7 +645,7 @@ function ablageZeigen() {
   const box = document.getElementById('ka-ablage');
   if (!box) return;
   const ids = ablage(), offen = A.packsPending(KA.n), dups = A.pageDups(KA.n);
-  box.innerHTML = `<div class="ka-at"><b>${ids.length ? `${ids.length} neue Sticker` : 'Alles eingeklebt'}</b></div>
+  box.innerHTML = `<div class="ka-at"><b>${ids.length ? `${ids.length} neue Sticker` : A.S().klebt.some(id => A.karten(KA.n).some(s => s.id === id)) ? 'Alles eingeklebt' : 'Noch keine Sticker'}</b></div>
     <div class="ka-reihe">${ids.length ? ids.map(id => `<div class="ka-trag ${KA.sel === id ? 'gewaehlt' : ''} ${A.karte(id).format === 'quer' ? 'quer' : ''}" data-id="${id}" role="button" aria-label="${esc(A.karte(id).titel)}">${kcHTML(id)}<span class="ka-tn">${A.nr(id)}</span></div>`).join('')
       : `<span class="leer">${offen ? 'Öffne deine Päckchen!' : 'Übe mit Léo – dann gibt es neue Päckchen.'}</span>`}</div>
     <div class="ka-knoepfe">${offen ? `<button class="btn gold" data-act="open-pack" data-unit="${KA.n}">${A.ICON.pack}<span>Päckchen (${offen})</span></button>` : ''}
@@ -618,6 +658,47 @@ function hinweis(text) {
   h.textContent = text || (KA.sel ? `Jetzt auf den leuchtenden Platz Nr. ${A.nr(KA.sel)} – tippen oder hinziehen!` : ablage().length ? 'Tippe einen Sticker an – oder zieh ihn auf seinen Platz.' : '');
 }
 const platzEl = id => document.querySelector(`#ka-buch .ka-platz[data-id="${id}"]`);
+/* Name einer eingeklebten Karte ins Band einpassen (Sichtprüfung a6: auf dem Handy ist das Band nur 35–52 px breit, ein langes
+   Wort brach mitten drin um, «Sportiv / e»). Passt jedes Wort des Titels und deckt das Band höchstens gut die Hälfte der Karte,
+   bleibt er; sonst steht der Kurzname da, wie auf den Stickern von Unité 1 und 2 (der volle Titel kommt beim Antippen).
+   Passt auch der nicht, wird die Schrift etwas kleiner (bis 9.5 px), erst dann wird an einer Silbe mit Strich getrennt
+   (iPhone SE, bis 9 px). */
+const zuBreit = n => n.scrollWidth > n.clientWidth + .5;
+const zuHoch = n => n.closest('.kc-band').offsetHeight > n.closest('.kc').offsetHeight * .55;   // Band deckt mehr als gut die Hälfte
+const VOKAL = /[aeiouyàâäéèêëîïôöùûüœæ]/i, BUCHST = /\p{L}/u, PAAR = /^(bl|br|ch|cl|cr|dr|fl|fr|gl|gn|gr|ph|pl|pr|qu|th|tr|vr)$/i;
+function silben(t) {                                // weiche Trennstellen (U+00AD): V|CV, VC|CV, V|CCV, VC|CCV (festes Paar), VCC|CV
+  return t.split(/(\s+|-)/).map(w => {
+    const v = i => VOKAL.test(w[i] || ''), k = i => BUCHST.test(w[i] || '') && !v(i);
+    let aus = w[0] || '';
+    for (let i = 1; i < w.length; i++) {
+      const ok = i >= 2 && i <= w.length - 3 && BUCHST.test(w[i - 1]) && BUCHST.test(w[i]) && (
+        (v(i - 1) && k(i) && v(i + 1)) ||
+        (v(i - 2) && k(i - 1) && k(i) && v(i + 1) && !PAAR.test(w[i - 1] + w[i])) ||
+        (v(i - 1) && k(i) && k(i + 1) && v(i + 2) && PAAR.test(w[i] + w[i + 1])) ||
+        (v(i - 2) && k(i - 1) && k(i) && k(i + 1) && v(i + 2) && PAAR.test(w[i] + w[i + 1])) ||
+        (v(i - 3) && k(i - 2) && k(i - 1) && k(i) && v(i + 1) && !PAAR.test(w[i - 1] + w[i])));
+      aus += (ok ? '\u00AD' : '') + w[i];
+    }
+    return aus;
+  }).join('');
+}
+function namenEinpassen(wo = document.getElementById('ka-buch')) {
+  if (!wo) return;
+  wo.querySelectorAll('.ka-platz.voll .kc-name').forEach(n => {
+    const s = A.karte(n.closest('.ka-platz').dataset.id), kc = n.closest('.kc'), num = kc.querySelector('.kc-num'), rar = kc.querySelector('.kc-rar');
+    if (rar && kc.clientWidth) {                    // Stern der Stufe läge auf der Nummer (iPhone SE, Sichtprüfung a7): weg, der Rand zeigt die Stufe
+      rar.style.display = '';
+      if (num.offsetLeft + num.offsetWidth + 2 > rar.offsetLeft) rar.style.display = 'none';
+    }
+    n.style.fontSize = ''; n.textContent = s.titel;
+    if (!n.clientWidth || (!zuBreit(n) && !zuHoch(n)) || !s.kurz) return;
+    n.textContent = s.kurz;
+    const px0 = parseFloat(getComputedStyle(n).fontSize), passt = () => !zuBreit(n) && !zuHoch(n);
+    for (let px = px0; px >= 9.5; px -= .5) { n.style.fontSize = px + 'px'; if (passt()) return; }   // ganze Wörter, etwas kleiner
+    n.textContent = silben(s.kurz);
+    for (let px = px0; px >= 9; px -= .5) { n.style.fontSize = px + 'px'; if (passt()) return; }     // dann an Silben getrennt
+  });
+}
 function blaettern(d, ziel) {
   if (KA.busy) return;
   const P = seiten();
