@@ -128,7 +128,10 @@ body.kj-ebene { overflow: hidden; }
 .kj .verb.wandel { background: linear-gradient(120deg, #4A2A8A, #0E6A78); }
 .kj .wurf { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 92px; }
 .kj .pron { display: grid; gap: 4px; text-align: left; animation: kj-rein .25s; }
-.kj .pron b { font-size: 34px; line-height: 1.1; }
+.kj button.pron { min-width: 84px; min-height: 48px; padding: 6px 12px; margin: -6px -12px; border-radius: 18px; align-content: center; }      /* antippen = Pronomen hören */
+.kj button.pron:active { background: rgba(14, 106, 120, .12); }
+.kj .pron b { display: flex; align-items: center; gap: 10px; font-size: 34px; line-height: 1.1; }
+.kj .pron .ic { color: var(--petrol); }
 .kj .pron small { font-size: 16px; color: var(--ink2); }
 .kj .pron .gruppe { font-size: 15px; }
 @keyframes kj-rein { from { opacity: 0; transform: translateX(-12px); } }

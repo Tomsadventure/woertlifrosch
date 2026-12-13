@@ -1,7 +1,7 @@
 /* Offline: hält alle Dateien der App auf dem Gerät. VERSION und FILES setzt Scripts/bauen.py ein.
    Jede Datei liegt unter ihrer Prüfsumme im Speicher. Eine neue Fassung holt darum nur, was sich geändert hat, und macht nach einem
    Abbruch (App geschlossen, kein Netz, GitHub sperrt kurz) dort weiter, wo sie war. Umgeschaltet wird erst, wenn alles da ist. */
-const VERSION = '2026-12-13-41b53e4';
+const VERSION = '2026-12-13-a3dfda3';
 const FILES = {
  "app.js": "d5287cda201ebe1f",
  "audio/abloesen.mp3": "a095992f741ebc3a",
@@ -971,6 +971,15 @@ const FILES = {
  "audio/k_preter.mp3": "53857154a2411db0",
  "audio/k_preter_nous.mp3": "45b62b27a144b09e",
  "audio/k_preter_tu.mp3": "84ce0f3335d4e6ba",
+ "audio/k_pron_elle.mp3": "8a1138d7e6a76d71",
+ "audio/k_pron_elles.mp3": "5d345c3ea86d1974",
+ "audio/k_pron_il.mp3": "94a9bdd0890c07b2",
+ "audio/k_pron_ils.mp3": "7fae23618825b48d",
+ "audio/k_pron_je.mp3": "1152f9bdc1069afe",
+ "audio/k_pron_nous.mp3": "6056d5d63c1a7b21",
+ "audio/k_pron_on.mp3": "3a00021d575d455a",
+ "audio/k_pron_tu.mp3": "d8629882b150898b",
+ "audio/k_pron_vous.mp3": "686bb3be8b33d3ce",
  "audio/k_proposer.mp3": "e4df1f1ae52473d9",
  "audio/k_proposer_ils.mp3": "517a620025eed63b",
  "audio/k_proposer_je.mp3": "af1cd6ff8089de45",
@@ -2893,13 +2902,13 @@ const FILES = {
  "img/wm_sui_mil3.webp": "95538ab94e193f04",
  "img/wm_supporters.webp": "d1767a18257a4717",
  "img/wm_trophee.webp": "25689e1c4663f0ed",
- "index.html": "6b3040d33b281954",
+ "index.html": "4833817eae94e7de",
  "kaktus.css": "17a15c8b3eb4296d",
  "kaktus.js": "fdd5f2fa235e6e2b",
  "konj.js": "5d2fb2d5bab1903c",
  "konj_daten.js": "450b9f3d81996a2a",
- "konjugieren.css": "4005ed9fe3b47e30",
- "konjugieren.js": "ce047ce1761eb96a",
+ "konjugieren.css": "41f88b1a4d4f36da",
+ "konjugieren.js": "79ddcef63be278c6",
  "lernen.js": "9ed63c2912d239e2",
  "manifest.webmanifest": "ce0982718aa90296",
  "style.css": "e0050caa44d7879f"

@@ -141,7 +141,7 @@ function zeige() {
     if (pr) R.war.push(s.letzte);
     if (art === 'satz') R.a.wahl = K.wahlSatz(R.a);
     if (art === 'wer') R.a.wahl = K.wahlWer(R.a);
-    A.preload([R.a.tonInf, art === 'tabelle' ? R.a.tonTab : R.a.ton].filter(Boolean));
+    A.preload([R.a.tonInf, art === 'tabelle' ? R.a.tonTab : R.a.ton, art === 'wuerfel' && `k_pron_${R.a.pron}`].filter(Boolean));
   }
   const a = R.a; a.zu = false; a.ein = '';
   ({ wuerfel: zWuerfel, satz: zWahl, wer: zWahl, tippen: zTippen, tabelle: zTabelle })[a.art](a);
@@ -159,7 +159,7 @@ async function zWuerfel(a) {
   for (let i = 0; i < 5; i++) { await warte(95 + i * 22); if (!h.isConnected) return; h.innerHTML = wuerfelHTML(Math.floor(Math.random() * 6), 'gross'); }
   h.innerHTML = wuerfelHTML(a.p, 'gross'); h.className = 'wf-huelle liegt';
   await warte(200); if (!h.isConnected) return;
-  h.insertAdjacentHTML('afterend', `<span class="pron"><b lang="fr">${a.pron}</b><small>${K.PRON_DE[a.pron]}</small>${a.p === 2 ? `<small class="gruppe">${fr('il/elle/on')} = er/sie/es</small>` : ''}</span>`);
+  h.insertAdjacentHTML('afterend', `<button class="pron" data-act="kj-sag" data-v="k_pron_${a.pron}" aria-label="${a.pron}, ${K.PRON_DE[a.pron]}: anhören"><b lang="fr">${a.pron}${IC.ton}</b><small>${K.PRON_DE[a.pron]}</small>${a.p === 2 ? `<small class="gruppe">${fr('il/elle/on')} = er/sie/es</small>` : ''}</button>`);
   $('.kj .satz').classList.remove('versteckt'); $$('.kj .wahlchip').forEach(c => { c.disabled = false; });
 }
 function gibLicht(n) {
