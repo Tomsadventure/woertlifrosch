@@ -100,52 +100,60 @@ b { font-weight: 800; }
 .btn.big small { font-size: 15px; font-weight: 700; opacity: .92; }
 .btn.danger { color: var(--berry); }
 
-/* ------------------------------------------------------------ Start */
+/* ------------------------------------------------------------ Start
+   Reihenfolge: Unité wählen (oben, immer sichtbar) – «Üben mit Léo» – Wortliste und Übungen in einer Karte – Sammelbuch */
+.units { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 13px; margin: 10px 5px 16px; }
+.unit-tab { display: flex; flex-direction: column; gap: 1px; min-height: 66px; padding: 9px 16px 11px; border-radius: var(--r-sm); background: var(--card); box-shadow: var(--lift-sm); text-align: left; transition: transform .12s; }
+.unit-tab:active { transform: translateY(2px); }
+.unit-tab b { font-size: 18px; line-height: 1.2; }
+.unit-tab span { font-size: 15px; line-height: 1.2; font-weight: 700; color: var(--ink-soft); }
+.unit-tab[aria-current] { background: var(--u); color: #fff; box-shadow: 0 0 0 2px var(--card), 0 0 0 5px var(--u); }
+.unit-tab[aria-current] span { color: #fff; }
+.ut-bar { display: block; flex: none; height: 6px; margin-top: auto; border-radius: 3px; background: var(--frog-tint); overflow: hidden; }
+.ut-bar i { display: block; height: 100%; border-radius: 3px; background: var(--frog); }
+.unit-tab[aria-current] .ut-bar { background: rgba(255, 255, 255, .35); }
+.unit-tab[aria-current] .ut-bar i { background: #fff; }
+.unit-tab.soon { opacity: .62; box-shadow: none; }
+.unit-tab.soon .ic { width: 16px; height: 16px; }
 .hero {
-  position: relative; display: flex; align-items: flex-end; gap: 8px; margin: 10px 0 18px; padding: 24px 24px 24px 10px;
-  border-radius: var(--r-lg); overflow: hidden; min-height: 300px; box-shadow: var(--lift);
+  position: relative; display: flex; align-items: flex-end; gap: 8px; margin: 0 0 12px; padding: 16px 20px 16px 10px;
+  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--lift);
   background: var(--pad-pattern) 0 0 / 180px 180px, linear-gradient(160deg, var(--u-hi, #3FBACB), var(--u, var(--pond)) 45%, var(--u-lo, #2F9A55));
 }
-/* Kopf und «Üben mit Léo» in der Farbe der gewählten Unité (Listen.csv, wie die Unit-Karte darunter); --u-* setzt homeHTML */
+/* Kopf und «Üben mit Léo» in der Farbe der gewählten Unité (Listen.csv, wie der Reiter darüber); --u-* setzt homeHTML */
 .hero .btn.primary { background: var(--u, var(--frog)); box-shadow: 0 5px 0 var(--u-deep, var(--frog-deep)), 0 12px 24px rgba(0, 0, 0, .16); }
-.hero-leo { position: relative; z-index: 1; flex: 0 0 auto; width: clamp(150px, 26vw, 240px); margin-bottom: -24px; }
+.hero-leo { position: relative; z-index: 1; flex: 0 0 auto; width: clamp(110px, 14vw, 150px); margin-bottom: -16px; }
 .hero-leo img { width: 100%; filter: drop-shadow(0 8px 10px rgba(10, 40, 30, .3)); transform-origin: 50% 100%; }
-.bubble { position: relative; z-index: 1; flex: 1; align-self: center; background: var(--card); border-radius: var(--r-lg); padding: 20px 22px; box-shadow: 0 10px 30px rgba(10, 40, 30, .22); }
-.bubble::before { content: ''; position: absolute; left: -14px; top: 40%; width: 30px; height: 30px; background: var(--card); transform: rotate(45deg); border-radius: 6px; }
-.bubble p { margin: 0 0 12px; font-size: 19px; line-height: 1.35; color: var(--ink-soft); font-weight: 700; position: relative; }
-.bubble .bubble-hi { font-size: clamp(26px, 4vw, 34px); color: var(--ink); font-weight: 700; margin-bottom: 4px; line-height: 1.1; }
+.bubble { position: relative; z-index: 1; flex: 1; min-width: 0; align-self: center; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 20px; background: var(--card); border-radius: var(--r-lg); padding: 16px 20px 20px; box-shadow: 0 10px 30px rgba(10, 40, 30, .22); }
+.bubble::before { content: ''; position: absolute; left: -12px; top: 40%; width: 30px; height: 30px; background: var(--card); transform: rotate(45deg); border-radius: 6px; }
+.bubble .bubble-hi { grid-column: 1 / -1; margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; color: var(--ink); font-weight: 700; position: relative; }
+.bubble .next-stk { margin: 0; }
 .next-stk { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 14px; padding: 10px 14px; border-radius: 16px; background: var(--orange-soft); text-align: left; }
 .next-stk.wide { max-width: 420px; margin: 12px auto 0; }
 .next-stk-t { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--orange-deep); }
 .next-stk-t .ic { width: 20px; height: 20px; }
 .progress { height: 14px; border-radius: 7px; background: var(--frog-tint); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08); }
+.progress i[style^="width:0.0%"], .progress i[style="width:0%"] { min-width: 0; }   /* noch nichts: leerer Balken */
 .progress i { display: block; height: 100%; min-width: 6px; border-radius: 7px; background: linear-gradient(90deg, var(--leaf), var(--frog)); transition: width .6s; }
 .progress.small { height: 10px; background: rgba(255, 255, 255, .8); }
 .next-stk .progress i { background: linear-gradient(90deg, var(--sun), var(--orange)); }
 
-.unit-head { padding: 16px 18px; border-radius: var(--r-md); background: var(--card); box-shadow: var(--lift-sm); border-left: 8px solid var(--u); margin-bottom: 14px; }
-.unit-head h2 { margin: 0 0 10px; font-size: 22px; font-weight: 800; }
+.ueben-karte { padding: 16px; border-radius: var(--r-lg); background: var(--card); box-shadow: var(--lift-sm); margin-bottom: 12px; }
+.unit-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+.unit-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
 .unit-head h2 span { color: var(--ink-soft); font-weight: 700; font-size: 18px; margin-left: 6px; }
-.seg.teil { margin-bottom: 12px; }
-.unit-sub { margin: 6px 0 0; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+.unit-head .progress, .unit-head .seg { grid-column: 1 / -1; }
+.unit-head .seg { margin-top: 6px; }
+.unit-sub { margin: 0; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
 
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.mode { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; min-height: 124px; border-radius: var(--r-md); background: var(--card); box-shadow: var(--lift-sm); text-align: left; transition: transform .12s; }
+.modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.mode { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px 12px; border-radius: var(--r-md); background: var(--bg); text-align: center; line-height: 1.25; transition: transform .12s; }
 .mode:active { transform: translateY(3px); }
 .mode-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--frog-tint); color: var(--frog-deep); margin-bottom: 6px; }
 .mode-ic .ic { width: 28px; height: 28px; }
 .mode-t { font-weight: 800; font-size: 19px; }
 .mode-s { color: var(--ink-soft); font-weight: 700; font-size: 14px; }
 .mode[data-mode="test"] .mode-ic { background: var(--orange-soft); color: var(--orange-deep); }
-.more-title { margin: 26px 4px 10px; font-size: 18px; color: var(--ink-soft); }
-.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-.unit-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px 12px 18px; border-radius: var(--r-sm); background: var(--card); box-shadow: var(--lift-sm); text-align: left; overflow: hidden; }
-.unit-tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--u); }
-.unit-n { font-weight: 800; font-size: 14px; color: var(--u); }
-.unit-t { font-weight: 800; font-size: 16px; }
-.unit-s { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
-.unit-s .ic { width: 14px; height: 14px; }
-.unit-tile.soon { opacity: .62; box-shadow: none; background: rgba(255, 255, 255, .55); }
 .foot { margin: 26px 0 0; text-align: center; color: var(--ink-soft); font-size: 14px; font-weight: 700; }
 .tip { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; }
 .tip.card { background: var(--card); border-radius: var(--r-md); padding: 16px; box-shadow: var(--lift-sm); }
@@ -603,23 +611,41 @@ body[data-view="task"] .screen.task[data-kind="hoeren"] { height: 100vh; height:
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
+@media (max-width: 819px) { .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+@media (max-width: 359px) { .mode:not(.breit) .mode-t { font-size: 14px !important; } .mode { padding-inline: 2px !important; } }   /* iPhone SE: «Lernkarten», «Wörtlitest» in einem Drittel */
+
 /* ------------------------------------------------------------ Handy */
 @media (max-width: 560px) {
-  .brand { font-size: 21px; gap: 8px; }
+  .brand { font-size: 21px; gap: 8px; text-align: left; }
   .brand img { width: 40px; height: 40px; border-radius: 12px; }
   .bar-right { gap: 8px; }
   .icon-btn { width: 46px; height: 46px; }
   .pill { width: 46px; height: 46px; padding: 0; justify-content: center; }
   .pill .pill-t { display: none; }
   .pill b { position: absolute; top: -7px; right: -13px; font-size: 12px; padding: 1px 6px; border-radius: 9px; }
-  .hero { flex-direction: column; align-items: center; padding: 18px 16px; min-height: 0; }
-  .hero-leo { width: 150px; margin: 0 0 -18px; order: -1; }
-  .bubble { width: 100%; }
-  .bubble::before { left: 50%; top: -12px; margin-left: -15px; }
+  .units { gap: 10px; margin: 10px 4px 15px; }
+  .unit-tab { min-height: 54px; padding: 8px 10px 10px; text-align: center; }
+  .unit-tab span { display: none; }                      /* das Thema steht gleich darunter bei den Übungen */
+  .unit-tab b { font-size: 17px; white-space: nowrap; }
+  /* Handy: Léo und Gruss nebeneinander, darunter der grosse Knopf über die ganze Breite (Sprechblase nur um den Gruss) */
+  .hero { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: end; gap: 0 18px; padding: 12px 14px 14px; }
+  .hero-leo { width: 96px; margin: 0; }
+  .bubble { display: contents; }
+  .bubble::before { display: none; }
+  .hero-leo, .bubble .bubble-hi { grid-row: 1; }
+  .bubble .bubble-hi { grid-column: 2; align-self: center; justify-self: start; z-index: 1; padding: 14px 16px; border-radius: 20px; background: var(--card); font-size: 23px; }
+  .bubble .bubble-hi::before { content: ''; position: absolute; left: -7px; top: 42%; width: 18px; height: 18px; background: var(--card); transform: rotate(45deg); border-radius: 4px; }
+  .hero .btn.big, .hero .next-stk { grid-column: 1 / -1; position: relative; z-index: 1; }
+  .hero .btn.big { min-height: 62px; padding: 8px 22px; font-size: 21px; background: var(--card); color: var(--ink); box-shadow: 0 5px 0 rgba(0, 0, 0, .28); }
+  .hero .next-stk { margin-top: 14px; padding: 8px 14px 10px; }
+  .ueben-karte { padding: 14px 12px; }
   .btn.big { width: 100%; justify-content: space-between; }
-  .modes { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mode { min-height: 112px; padding: 14px 12px; }
-  .unit-head h2 span { display: block; margin: 2px 0 0; }
+  .modes { gap: 8px; }
+  .mode { padding: 12px 4px 10px; }
+  .mode:not(.breit) .mode-s { display: none; }
+  .mode-t { font-size: 16px; }
+  .unit-head { grid-template-columns: minmax(0, 1fr); }
   .seg button { font-size: 14px; }
   .qcard { padding: 14px 12px 16px; }
   .snd-btn { width: 48px; height: 48px; }
@@ -995,10 +1021,11 @@ body[data-view="buch"] .screen.buch {
 @media (prefers-reduced-motion: reduce) { .hblatt, .hslot.leer.ziel { animation: none !important; } }
 
 /* ================================================================ Montre-moi ! (Unité 3, seit 2026-12-05) */
-.mode.breit { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 14px; }
-.mode.breit .mode-ic { margin-bottom: 0; }
-.mode.breit .mode-t { min-width: 0; }
+.mode.breit { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 14px; padding: 10px 16px !important; }
+.mode.breit .mode-ic { margin-bottom: 0; flex: none; }
+.mode.breit .mode-t { white-space: nowrap; }
 .mode.breit .mode-s { margin-left: auto; text-align: right; }
+@media (max-width: 359px) { .mode.breit { justify-content: center; } .mode.breit .mode-s { display: none; } }
 .screen.montre { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100dvh; }
 .screen.montre .bar { align-self: stretch; }
 .mt-auftrag { display: flex; align-items: center; gap: 12px; margin: 4px var(--gut) 0; }

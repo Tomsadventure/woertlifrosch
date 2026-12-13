@@ -779,7 +779,7 @@ function sessionPreview() {
   return `${tasks.length} Aufgaben${neu ? ` · ${neu === 1 ? '1 neues Wort' : `${neu} neue Wörter`}` : ''}`;
 }
 function homeHTML() {
-  const u = UNIT[S.unit], ws = words(), g = sicher(ws), nm = name(), wahl = teilWahl(u);
+  const u = UNIT[S.unit], ws = words(), g = sicher(ws), ang = ws.filter(w => st(w.id).box > 0).length, nm = name(), wahl = teilWahl(u);
   return `<div class="screen home">
     <header class="bar">
       <button class="brand" data-act="hello" aria-label="Wörtli-Frosch – ${F.name} sagt Hallo"><img src="${F.code === 'fr' ? 'icons/icon-192.png' : img(FP('kopf'))}" alt=""><span>Wörtli-Frosch</span></button>
@@ -789,30 +789,30 @@ function homeHTML() {
         <button class="icon-btn" data-act="settings" aria-label="Einstellungen">${ICON.gear}</button>
       </div>
     </header>
+    ${UNITS.length > 1 ? `<nav class="units" aria-label="Unité wählen">
+      ${UNITS.map(x => { const xs = listWords(x.lists.map(l => l.id)), k = sicher(xs); return `<button class="unit-tab ${x.aktiv ? '' : 'soon'}" style="--u:${x.farbe}" data-act="unit" data-unit="${x.n}" ${x.n === S.unit ? 'aria-current="true"' : ''} ${x.aktiv ? '' : 'disabled'} aria-label="${x.titel}, ${esc(x.thema)}: ${x.aktiv ? `${k} von ${xs.length} Wörtern sicher` : 'kommt bald'}">
+        <b>${x.titel}</b>${x.thema ? `<span>${esc(x.thema)}</span>` : ''}${x.aktiv ? `<i class="ut-bar"><i style="width:${(100 * k / Math.max(1, xs.length)).toFixed(1)}%"></i></i>` : ICON.lock}</button>`; }).join('')}
+    </nav>` : ''}
     <section class="hero" style="${unitColors(u)}">
       <button class="hero-leo" data-act="leo" aria-label="${F.name} antippen"><img src="${img(FP('hallo'))}" alt="${F.name}, der Frosch, winkt"></button>
       <div class="bubble">
         <p class="bubble-hi" lang="${F.lang}">${esc(F.hallo(nm))}</p>
-        <p>Wir üben <b>${u.titel}</b> · ${esc(selName())}</p>
         <button class="btn primary big" data-act="start-leo"><span><b>Üben mit ${F.name}</b><small>${sessionPreview()}</small></span>${ICON.next}</button>
         ${nextStkHTML()}
       </div>
     </section>
-    <section class="unit-head" style="--u:${u.farbe}">
-      <h2>${u.titel} <span>${esc(u.thema)}</span></h2>
-      ${wahl.length ? `<div class="seg teil ${wahl.length > 3 ? 'viele' : ''}" role="radiogroup" aria-label="Wortliste">${wahl.map(([v, l]) => `<button role="radio" aria-checked="${S.teil === v}" data-act="teil" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
-      <div class="progress" aria-label="${g} von ${ws.length} Wörtern sicher"><i style="width:${(100 * g / ws.length).toFixed(1)}%"></i></div>
-      <p class="unit-sub">${g} von ${ws.length} Wörtern sicher · ${ws.filter(w => st(w.id).box > 0).length} angefangen</p>
-    </section>
-    <section class="modes">
-      ${MODES.filter(m => !m.nur || m.nur()).map(m => `<button class="mode ${m.breit ? 'breit' : ''}" data-act="mode" data-mode="${m.k}"><span class="mode-ic">${ICON[m.ic]}</span><span class="mode-t">${m.t}</span><span class="mode-s">${typeof m.s === 'function' ? m.s() : m.s}</span></button>`).join('')}
+    <section class="ueben-karte" style="--u:${u.farbe}">
+      <div class="unit-head">
+        <h2>${u.titel} <span>${esc(u.thema)}</span></h2>
+        <p class="unit-sub">${g} von ${ws.length} Wörtern sicher${ang ? ` · ${ang} angefangen` : ''}</p>
+        <div class="progress" aria-hidden="true"><i style="width:${(100 * g / ws.length).toFixed(1)}%"></i></div>
+        ${wahl.length ? `<div class="seg teil ${wahl.length > 3 ? 'viele' : ''}" role="radiogroup" aria-label="Wortliste">${wahl.map(([v, l]) => `<button role="radio" aria-checked="${S.teil === v}" data-act="teil" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
+      </div>
+      <div class="modes">
+        ${MODES.filter(m => !m.nur || m.nur()).map(m => `<button class="mode ${m.breit ? 'breit' : ''}" data-act="mode" data-mode="${m.k}"><span class="mode-ic">${ICON[m.ic]}</span><span class="mode-t">${m.t}</span><span class="mode-s">${typeof m.s === 'function' ? m.s() : m.s}</span></button>`).join('')}
+      </div>
     </section>
     ${F.code === 'fr' ? buchKnopfHTML() : ''}
-    ${UNITS.length > 1 ? `<h3 class="more-title">Weitere Units</h3>
-    <section class="units">
-      ${UNITS.filter(x => x.n !== S.unit).map(x => `<button class="unit-tile ${x.aktiv ? '' : 'soon'}" style="--u:${x.farbe}" data-act="unit" data-unit="${x.n}" ${x.aktiv ? '' : 'disabled'}>
-        <span class="unit-n">${x.titel}</span><span class="unit-t">${esc(x.thema)}</span><span class="unit-s">${x.aktiv ? `${sicher(listWords(x.lists.map(l => l.id)))} von ${listWords(x.lists.map(l => l.id)).length} sicher` : `${ICON.lock} kommt bald`}</span></button>`).join('')}
-    </section>` : ''}
     <div id="install-home">${installHomeHTML()}</div>
     <footer class="foot">${F.fuss}</footer>
   </div>`;
