@@ -95,6 +95,8 @@ function load() {
     pk: d.pk && typeof d.pk === 'object' ? d.pk : {},          // Päckchen je Unité (Panini): { pts, bonus, special, opened }
     buch: buchLaden(d.buch),                                  // Sammelbuch: { placed: [{ s, p, x, y, r }], p, seen }
     albumSeen: !!d.albumSeen,
+    tab: F.code === 'fr' && d.tab === 'konj' ? 'konj' : '',      // Startseite zeigt »Konjugieren« statt einer Unité
+    konj: window.Konj.laden(d.konj, window.KONJ),             // Stand von »Konjugieren« (konj.js)
     hintClosed: !!d.hintClosed,
     installed: !!d.installed,
   };
@@ -394,6 +396,7 @@ function nav(name, params = {}, push = true) {
   const from = view.name;
   if (['task', 'memory', 'montre'].includes(from) && !['task', 'result', 'memory', 'montre'].includes(name)) { Q = null; Sound.stop(); }
   if (from === 'buch') buchAufraeumen();
+  if (KJ && from === 'kjlauf' && name !== 'kjlauf') { KJ.verlassen(); Sound.stop(); }
   view = Object.assign({ name }, params);
   if (push) { try { history.pushState({ name }, ''); } catch (e) { /* file:// */ } }
   render();
@@ -405,11 +408,13 @@ window.addEventListener('popstate', e => {
   const s = e.state || { name: 'home' };
   if (PK) { PK = null; packRoot.classList.remove('open'); packRoot.innerHTML = ''; }
   if (KAK) KAK.packZu();
+  if (KJ) KJ.zu();
   clearTimeout(timer);
   const from = view.name;
   if (['task', 'memory', 'montre', 'result'].includes(from)) { Q = null; Sound.stop(); }
   if (from === 'buch') buchAufraeumen();
-  view = ['album', 'karten', 'buch', 'start'].includes(s.name) ? { name: s.name } : { name: 'home' };
+  if (KJ && from === 'kjlauf') { KJ.verlassen(); Sound.stop(); }
+  view = ['album', 'karten', 'buch', 'start', 'kjqg', 'kjraum'].includes(s.name) ? { name: s.name } : { name: 'home' };
   closeSheet(true);
   render();
   if (from === 'karten' && view.name !== 'karten') stickerToast();
@@ -418,6 +423,7 @@ function render() {
   document.body.dataset.view = view.name;
   document.body.dataset.sprache = view.name === 'start' ? '' : F.code;
   const R = { start: startHTML, home: homeHTML, album: albumHTML, karten: kartenHTML, result: () => resultHTML(view.res), memory: memoryHTML, montre: montreHTML };
+  if (view.name.startsWith('kj')) { if (F.code === 'fr' && kj().render(view.name)) return; view = { name: 'home' }; document.body.dataset.view = 'home'; }
   if (view.name === 'task') { app.innerHTML = taskShellHTML(); showTask(); return; }
   if (view.name === 'buch') { app.innerHTML = buchHTML(); buchZeigen(); return; }
   if (view.name === 'album' && F.code === 'en') { app.innerHTML = heftHTML(); heftZeigen(); return; }   // Englisch: Panini-Heft
@@ -681,6 +687,15 @@ function kak() {
   });
   return KAK;
 }
+/* Konjugieren (seit 2026-12-13): être, avoir und die -er-Verben; Regeln in konj.js, Bildschirme in konjugieren.js */
+let KJ = null;
+function kj() {
+  if (!KJ) KJ = window.KonjModul({
+    z: () => S.konj, save, nav, render, sfx, reduced, esc, settings: () => S.settings, view: () => view.name,
+    bus: () => Sound.bus(), say: x => Sound.say(x), leo: x => leo(x), stopp: () => Sound.stop(), preload: x => Sound.preload(x),
+  });
+  return KJ;
+}
 /* Seite voll: einmal feiern */
 function checkComplete(n) {
   if (!isPanini(n) || !pageFull(n) || pk(n).complete) return;
@@ -790,9 +805,11 @@ function homeHTML() {
       </div>
     </header>
     ${UNITS.length > 1 ? `<nav class="units" aria-label="Unité wählen">
-      ${UNITS.map(x => { const xs = listWords(x.lists.map(l => l.id)), k = sicher(xs); return `<button class="unit-tab ${x.aktiv ? '' : 'soon'}" style="--u:${x.farbe}" data-act="unit" data-unit="${x.n}" ${x.n === S.unit ? 'aria-current="true"' : ''} ${x.aktiv ? '' : 'disabled'} aria-label="${x.titel}, ${esc(x.thema)}: ${x.aktiv ? `${k} von ${xs.length} Wörtern sicher` : 'kommt bald'}">
-        <b>${x.titel}</b>${x.thema ? `<span>${esc(x.thema)}</span>` : ''}${x.aktiv ? `<i class="ut-bar"><i style="width:${(100 * k / Math.max(1, xs.length)).toFixed(1)}%"></i></i>` : ICON.lock}</button>`; }).join('')}
+      ${UNITS.map(x => { const xs = listWords(x.lists.map(l => l.id)), k = sicher(xs); return `<button class="unit-tab ${x.aktiv ? '' : 'soon'}" style="--u:${x.farbe}" data-act="unit" data-unit="${x.n}" ${x.n === S.unit && !S.tab ? 'aria-current="true"' : ''} ${x.aktiv ? '' : 'disabled'} aria-label="${x.titel}, ${esc(x.thema)}: ${x.aktiv ? `${k} von ${xs.length} Wörtern sicher` : 'kommt bald'}">
+        <b>${x.titel}</b>${x.thema ? `<span>${esc(x.thema)}</span>` : ''}${x.aktiv ? `<i class="ut-bar"><i style="width:${(100 * k / Math.max(1, xs.length)).toFixed(1)}%"></i></i>` : ICON.lock}</button>`; }).join('')}${F.code === 'fr' ? `<button class="unit-tab tab-konj" style="--u:#0E4A50" data-act="kj" ${S.tab ? 'aria-current="true"' : ''} aria-label="Konjugieren: être, avoir und Verben auf -er">
+        <b>Konjugieren</b><span>être, avoir, -er</span><i class="ut-bar"><i style="width:${(100 * kj().anteil()).toFixed(1)}%"></i></i></button>` : ''}
     </nav>` : ''}
+    ${S.tab ? kj().homeHTML() : `
     <section class="hero" style="${unitColors(u)}">
       <button class="hero-leo" data-act="leo" aria-label="${F.name} antippen"><img src="${img(FP('hallo'))}" alt="${F.name}, der Frosch, winkt"></button>
       <div class="bubble">
@@ -812,7 +829,7 @@ function homeHTML() {
         ${MODES.filter(m => !m.nur || m.nur()).map(m => `<button class="mode ${m.breit ? 'breit' : ''}" data-act="mode" data-mode="${m.k}"><span class="mode-ic">${ICON[m.ic]}</span><span class="mode-t">${m.t}</span><span class="mode-s">${typeof m.s === 'function' ? m.s() : m.s}</span></button>`).join('')}
       </div>
     </section>
-    ${F.code === 'fr' ? buchKnopfHTML() : ''}
+    ${F.code === 'fr' ? buchKnopfHTML() : ''}`}
     <div id="install-home">${installHomeHTML()}</div>
     <footer class="foot">${F.fuss}</footer>
   </div>`;
@@ -2295,6 +2312,7 @@ function confetti(n) {
 app.addEventListener('click', onClick);
 sheetRoot.addEventListener('click', onClick);
 packRoot.addEventListener('click', onClick);
+document.getElementById('konj-root').addEventListener('click', onClick);
 sheetRoot.addEventListener('input', e => { if (e.target.id === 'name-in') { S.settings.name = e.target.value.slice(0, 20); save(); } });
 function onClick(e) {
   const b = e.target.closest('[data-act]');
@@ -2321,7 +2339,8 @@ function onClick(e) {
       else startDrill(m);
       break;
     }
-    case 'unit': S.unit = +b.dataset.unit; save(); nav('home', {}, false); break;
+    case 'kj': S.tab = 'konj'; save(); sfx.tap(); nav('home', {}, false); break;
+    case 'unit': S.unit = +b.dataset.unit; S.tab = ''; save(); nav('home', {}, false); break;
     case 'teil': S.teil = b.dataset.v; save(); sfx.tap(); render(); break;
     case 'album':
       sfx.tap(); albumN = b.dataset.unit ? +b.dataset.unit : S.unit; nav('album');
@@ -2385,8 +2404,8 @@ function onClick(e) {
       break;
     }
     case 'test-sound': sfx.right(3); setTimeout(() => Sound.say([FP('hallo_02'), { pause: 200 }, D.woerter[0].id]), 350); break;
-    case 'reset': openSheet('reset', confirmHTML('Alles zurücksetzen?', `Alle Lernstände und alle Sticker ${F.code === 'fr' ? 'und das Sammelbuch ' : ''}im ${F.sprache}-Teil werden gelöscht. Das lässt sich nicht rückgängig machen.`, 'Zurücksetzen', 'reset-yes')); break;
-    case 'reset-yes': S.w = {}; S.round = 0; S.tests = []; S.stickers = []; S.neu = []; S.klebt = []; S.dup = {}; S.pk = {}; S.buch = buchLaden(null); S.albumSeen = false; save(); closeSheet(true); nav('home', {}, false); break;
+    case 'reset': openSheet('reset', confirmHTML('Alles zurücksetzen?', `Alle Lernstände${F.code === 'fr' ? ', alle Sticker, das Sammelbuch und das Hauptquartier' : ' und alle Sticker'} im ${F.sprache}-Teil werden gelöscht. Das lässt sich nicht rückgängig machen.`, 'Zurücksetzen', 'reset-yes')); break;
+    case 'reset-yes': S.w = {}; S.round = 0; S.tests = []; S.stickers = []; S.neu = []; S.klebt = []; S.dup = {}; S.pk = {}; S.buch = buchLaden(null); S.konj = window.Konj.blank(); S.albumSeen = false; save(); closeSheet(true); nav('home', {}, false); break;
     case 'hint-close': S.hintClosed = true; save(); refreshInstall(); break;
     case 'buch': sfx.tap(); oeffneBuch(); break;
     case 'heft-blatt': heftBlaettern(+b.dataset.d); break;
@@ -2410,13 +2429,15 @@ function onClick(e) {
       try { ev.prompt(); ev.userChoice.then(c => { if (c && c.outcome === 'accepted') { S.installed = true; save(); } refreshInstall(); }).catch(refreshInstall); } catch (err) { refreshInstall(); }
       break;
     }
-    default: if (act.startsWith('ka-')) kak().klick(act, b);         // Kaktus-Album und sein Päckchen (kaktus.js)
+    default: if (act.startsWith('kj-')) kj().klick(act, b);          // Konjugieren (konjugieren.js)
+      if (act.startsWith('ka-')) kak().klick(act, b);         // Kaktus-Album und sein Päckchen (kaktus.js)
   }
 }
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey) return;
   if (e.target && e.target.tagName === 'INPUT') return;
   if (KAK && (KAK.packOffen() || (view.name === 'album' && !sheetOpen)) && KAK.taste(e)) return;   // Kaktus: Päckchen, Blättern
+  if (KJ && !sheetOpen && (KJ.offen() || view.name === 'kjlauf')) { KJ.taste(e); return; }
   if (PK) {                                                    // Päckchen: Leertaste/Enter = aufreissen bzw. nächsten umdrehen
     if (e.key === 'Escape') closePack();
     else if (e.key === ' ' || e.key === 'Enter') { if (!PK.torn) tearPack(); else { const i = PK.got.findIndex((g, k) => !PK.shown.has(k)); if (i >= 0) flipCard(i); } }
@@ -2478,7 +2499,7 @@ if ('serviceWorker' in navigator && window.BUILD !== 'dev' && (location.protocol
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) return;
-    if (['task', 'result', 'memory', 'montre', 'buch'].includes(view.name)) reloadPending = true; else location.reload();
+    if (['task', 'result', 'memory', 'montre', 'buch', 'kjlauf', 'kjraum'].includes(view.name) || (KJ && KJ.offen())) reloadPending = true; else location.reload();
   });
 }
 })();

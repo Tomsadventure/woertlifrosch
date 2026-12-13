@@ -624,6 +624,7 @@ body[data-view="task"] .screen.task[data-kind="hoeren"] { height: 100vh; height:
   .pill { width: 46px; height: 46px; padding: 0; justify-content: center; }
   .pill .pill-t { display: none; }
   .pill b { position: absolute; top: -7px; right: -13px; font-size: 12px; padding: 1px 6px; border-radius: 9px; }
+  .pill.has-new::after { top: auto; bottom: 1px; left: 0; }       /* oben steht die Zahl, der Punkt deckte ihre erste Ziffer zu */
   .units { gap: 10px; margin: 10px 4px 15px; }
   .unit-tab { min-height: 54px; padding: 8px 10px 10px; text-align: center; }
   .unit-tab span { display: none; }                      /* das Thema steht gleich darunter bei den Übungen */
