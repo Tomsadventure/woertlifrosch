@@ -2496,7 +2496,32 @@ render();
 
 if ('serviceWorker' in navigator && window.BUILD !== 'dev' && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
   const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Bricht das Laden einer Fassung ab (kein Netz, GitHub sperrt kurz), versucht es die offene App wieder; sw.js macht dort weiter.
+  const PAUSEN = [1, 2, 5, 10];                                         // Minuten
+  let versuche = 0, uhr = 0, zuletzt = Date.now();
+  const beobachten = w => {
+    if (!w) return;
+    let geladen = false;
+    w.onstatechange = () => {
+      if (w.state === 'installed') { geladen = true; versuche = 0; }
+      if (w.state === 'redundant' && !geladen) spaeter();
+    };
+  };
+  const anmelden = () => navigator.serviceWorker.register('sw.js').then(reg => {
+    beobachten(reg.installing);
+    reg.onupdatefound = () => beobachten(reg.installing);
+    return reg;
+  });
+  const nochmals = () => {
+    clearTimeout(uhr); uhr = 0; zuletzt = Date.now();
+    anmelden().then(reg => reg.installing || reg.update()).catch(spaeter);
+  };
+  const spaeter = () => { if (!uhr) uhr = setTimeout(nochmals, PAUSEN[Math.min(versuche++, PAUSEN.length - 1)] * 60000); };
+  anmelden().catch(spaeter);
+  window.addEventListener('online', () => { if (uhr) nochmals(); });
+  document.addEventListener('visibilitychange', () => {                 // die App bleibt auf dem iPad oft tagelang offen
+    if (!document.hidden && (uhr || Date.now() - zuletzt > 3600000)) nochmals();
+  });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) return;
     if (['task', 'result', 'memory', 'montre', 'buch', 'kjlauf', 'kjraum'].includes(view.name) || (KJ && KJ.offen())) reloadPending = true; else location.reload();
